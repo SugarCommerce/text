@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Text\Traits\Input;
 
+use SugarCommerce\Text\Booleans;
+
 /**
  * Trait Bounded
  *
@@ -26,14 +28,13 @@ trait Bounded {
 	/**
 	 * A switch, read the way a person meant it.
 	 *
-	 * On is true, 1, "1", "true", "on" or "yes"; off is their opposites and
-	 * the empty string. Anything else -- "maybe", an array, a typo -- is the
+	 * Read by {@see Booleans::read()}, the one reading of a yes: on is true,
+	 * 1, "1", "true", "yes", "y", "on" or "t"; off is their opposites and the
+	 * empty string. Anything else -- "maybe", an array, a typo -- is the
 	 * default rather than whatever a truthiness cast makes of it:
 	 * `(bool) "false"` is true, which is how a setting ends up doing the
-	 * opposite of what somebody chose.
-	 *
-	 * Stricter than Booleans::truthy(), which is for showing a value and
-	 * calls any non-empty string a yes.
+	 * opposite of what somebody chose. With the default left false it is
+	 * exactly Booleans::truthy().
 	 *
 	 * @since 1.0.0
 	 *
@@ -47,7 +48,7 @@ trait Bounded {
 			return false;
 		}
 
-		return filter_var( $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE ) ?? $default;
+		return Booleans::read( $value ) ?? $default;
 	}
 
 	/**

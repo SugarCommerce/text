@@ -292,7 +292,18 @@ use SugarCommerce\Text\Booleans;
 Booleans::yes_no( get_post_meta( $id, '_featured', true ) );   // "Yes" / "No", translated
 Booleans::enabled( $setting );                                  // "Enabled" / "Disabled"
 Booleans::truthy( 'false' );                                    // false, unlike (bool)
+Booleans::read( 'banana' );                                     // null: neither a yes nor a no
 ```
+
+One rule decides what is a yes, for every package that reads a setting or a
+form value: true, 1, or `"1"`, `"true"`, `"yes"`, `"y"`, `"on"` or `"t"` in any
+case, with space round it (`Booleans::YES`). Anything else is no -- `"false"`,
+`"0"`, an unticked box, and also `"banana"`, `2` or an array. `truthy()`,
+`Input::bool()` and fields' `Value::is_on()` all read it here; support's
+`Cast::bool()` keeps a copy of the same rule, because support does not depend
+on this package. `Input::bool( $value, $default )` is the one place a value
+that is neither (`Booleans::read()` gives null) can mean something other than
+no.
 
 ## Pictures: avatars, palettes and sparklines
 

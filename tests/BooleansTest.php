@@ -37,32 +37,52 @@ final class BooleansTest extends TestCase {
 	}
 
 	/**
+	 * The one rule for a yes, case by case.
+	 *
+	 * The same table is in fields' ValueTest and support's
+	 * StoredValuesTest, which keep their own reading of a yes: change one,
+	 * change all three.
+	 *
 	 * @return array<string, array{0: mixed, 1: bool}>
 	 */
 	public static function truthyProvider(): array {
 		return array(
-			'true'              => array( true, true ),
-			'one'               => array( 1, true ),
-			'the string one'    => array( '1', true ),
-			'yes'               => array( 'yes', true ),
-			'on, from a tickbox'=> array( 'on', true ),
-			'any other word'    => array( 'enabled', true ),
+			// A clear yes.
+			'true'             => array( true, true ),
+			'one'              => array( 1, true ),
+			'one as a float'   => array( 1.0, true ),
+			'the string one'   => array( '1', true ),
+			'the string true'  => array( 'true', true ),
+			'yes'              => array( 'yes', true ),
+			'y'                => array( 'y', true ),
+			'on, from a box'   => array( 'on', true ),
+			't'                => array( 't', true ),
+			'Yes, padded'      => array( ' Yes ', true ),
+			'TRUE in caps'     => array( 'TRUE', true ),
 
-			'false'             => array( false, false ),
-			'zero'              => array( 0, false ),
-			'the string zero'   => array( '0', false ),
-			'null'              => array( null, false ),
-			'empty'             => array( '', false ),
-			'whitespace'        => array( '   ', false ),
-			'an empty array'    => array( array(), false ),
+			// A clear no.
+			'false'            => array( false, false ),
+			'zero'             => array( 0, false ),
+			'the string zero'  => array( '0', false ),
+			'the string false' => array( 'false', false ),
+			'FALSE in caps'    => array( 'FALSE', false ),
+			'no'               => array( 'no', false ),
+			'n'                => array( 'n', false ),
+			'off'              => array( 'off', false ),
+			'empty'            => array( '', false ),
+			'whitespace'       => array( '   ', false ),
+			'null'             => array( null, false ),
+			'the string null'  => array( 'null', false ),
 
-			// The one that catches people out: a non-empty string that PHP
-			// reads as true.
-			'the string false'  => array( 'false', false ),
-			'the string no'     => array( 'no', false ),
-			'the string off'    => array( 'off', false ),
-			'the string null'   => array( 'null', false ),
-			'and in caps'       => array( 'FALSE', false ),
+			// Neither, which is no: a stored value nobody meant as yes.
+			'banana'           => array( 'banana', false ),
+			'any other word'   => array( 'enabled', false ),
+			'two'              => array( 2, false ),
+			'minus one'        => array( -1, false ),
+			'a half'           => array( 0.5, false ),
+			'an empty array'   => array( array(), false ),
+			'an array'         => array( array( 1 ), false ),
+			'an object'        => array( new \stdClass(), false ),
 		);
 	}
 

@@ -11,6 +11,7 @@ namespace SugarCommerce\Text\Tests;
 
 use SugarCommerce\Text\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -63,39 +64,15 @@ final class InputTest extends TestCase {
 	}
 
 	/**
-	 * What a switch reads as.
+	 * What a switch reads as: the one rule, BooleansTest's table.
 	 *
 	 * @param mixed $value  The value.
 	 * @param bool  $expect What it is.
 	 */
-	#[DataProvider( 'switches' )]
+	#[DataProviderExternal( BooleansTest::class, 'truthyProvider' )]
 	public function test_bool( mixed $value, bool $expect ): void {
 		$this->assertSame( $expect, Input::bool( $value ) );
-	}
-
-	/**
-	 * @return array<string, array{0: mixed, 1: bool}>
-	 */
-	public static function switches(): array {
-		return [
-			'true'          => [ true, true ],
-			'one'           => [ 1, true ],
-			'string one'    => [ '1', true ],
-			'yes'           => [ 'yes', true ],
-			'Yes, padded'   => [ ' Yes ', true ],
-			'on'            => [ 'on', true ],
-			'string true'   => [ 'true', true ],
-			'false'         => [ false, false ],
-			'nought'        => [ 0, false ],
-			'string nought' => [ '0', false ],
-			'no'            => [ 'no', false ],
-			'off'           => [ 'off', false ],
-			'string false'  => [ 'false', false ],
-			'empty'         => [ '', false ],
-			'null'          => [ null, false ],
-			'a word'        => [ 'banana', false ],
-			'an array'      => [ [ 1 ], false ],
-		];
+		$this->assertSame( $expect ? 1 : 0, Input::flag( $value ) );
 	}
 
 	/**
@@ -103,7 +80,11 @@ final class InputTest extends TestCase {
 	 */
 	public function test_bool_falls_back_to_the_default(): void {
 		$this->assertTrue( Input::bool( 'banana', true ) );
+		$this->assertTrue( Input::bool( 2, true ) );
 		$this->assertFalse( Input::bool( 'no', true ) );
+		$this->assertFalse( Input::bool( 'n', true ) );
+		$this->assertFalse( Input::bool( null, true ), 'Nothing at all is off, not the default.' );
+		$this->assertTrue( Input::bool( 'y' ) );
 	}
 
 	/**
