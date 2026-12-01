@@ -124,11 +124,13 @@ final readonly class Csv {
 			return false;
 		}
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- a CSV written or read a row at a time to a stream, which WP_Filesystem cannot do; this package also runs without WordPress.
 		if ( $bom && false === fwrite( $handle, self::BOM ) ) {
 			return false;
 		}
 
 		foreach ( $rows as $row ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- a CSV written or read a row at a time to a stream, which WP_Filesystem cannot do; this package also runs without WordPress.
 			if ( false === fwrite( $handle, self::row( (array) $row ) ) ) {
 				return false;
 			}
@@ -258,9 +260,11 @@ final readonly class Csv {
 	 * @throws MissingColumns    When a required column is absent.
 	 */
 	public static function read( string $path, array $required = array(), string $separator = ',' ): \Generator {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- a CSV written or read a row at a time to a stream, which WP_Filesystem cannot do; this package also runs without WordPress.
 		$handle = is_file( $path ) ? fopen( $path, 'rb' ) : false;
 
 		if ( false === $handle ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- This package runs without WordPress; a message for the developer's log, never printed to a page.
 			throw new \RuntimeException( 'Could not open CSV file: ' . $path );
 		}
 
@@ -297,6 +301,7 @@ final readonly class Csv {
 				yield $line => $row;
 			}
 		} finally {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a CSV written or read a row at a time to a stream, which WP_Filesystem cannot do; this package also runs without WordPress.
 			fclose( $handle );
 		}
 	}

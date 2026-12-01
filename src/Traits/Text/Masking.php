@@ -81,4 +81,37 @@ trait Masking {
 
 		return mb_substr( $value, 0, $length >= 16 ? 4 : 3 ) . '…' . mb_substr( $value, $length >= 16 ? -4 : -2 );
 	}
+
+	/**
+	 * An email address, shortened to what recognises it: `s…@example.com`.
+	 *
+	 * The first character of the mailbox and the whole domain: enough for
+	 * its owner, or somebody who knows them, to tell which address it was,
+	 * and not enough to write to. A mailbox of one character keeps only
+	 * the ellipsis. A value with no `@` in it is not an address, and is
+	 * redacted as anything else is.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $email The address.
+	 *
+	 * @return string '' for ''.
+	 */
+	public static function mask_email( #[\SensitiveParameter] string $email ): string {
+		$email = trim( $email );
+
+		if ( '' === $email ) {
+			return '';
+		}
+
+		$at = mb_strrpos( $email, '@' );
+
+		if ( false === $at || 0 === $at ) {
+			return self::redact( $email );
+		}
+
+		$mailbox = mb_substr( $email, 0, $at );
+
+		return ( mb_strlen( $mailbox ) > 1 ? mb_substr( $mailbox, 0, 1 ) : '' ) . '…' . mb_substr( $email, $at );
+	}
 }

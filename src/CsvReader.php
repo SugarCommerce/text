@@ -113,6 +113,7 @@ final class CsvReader {
 
 		$headers = $this->read_headers( $handle );
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a file read row by row, which WP_Filesystem cannot do: its only read is the whole file into memory.
 		fclose( $handle );
 
 		return $headers;
@@ -137,6 +138,7 @@ final class CsvReader {
 		$headers = $this->read_headers( $handle );
 
 		if ( $headers instanceof WP_Error ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a file read row by row, which WP_Filesystem cannot do: its only read is the whole file into memory.
 			fclose( $handle );
 
 			return $headers;
@@ -148,6 +150,7 @@ final class CsvReader {
 			++$rows;
 		}
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a file read row by row, which WP_Filesystem cannot do: its only read is the whole file into memory.
 		fclose( $handle );
 
 		return $rows;
@@ -171,6 +174,7 @@ final class CsvReader {
 		$headers = $this->read_headers( $handle );
 
 		if ( $headers instanceof WP_Error ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a file read row by row, which WP_Filesystem cannot do: its only read is the whole file into memory.
 			fclose( $handle );
 
 			return $headers;
@@ -208,6 +212,7 @@ final class CsvReader {
 
 		$has_more = ! feof( $handle ) && false !== $this->peek( $handle );
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a file read row by row, which WP_Filesystem cannot do: its only read is the whole file into memory.
 		fclose( $handle );
 
 		return [

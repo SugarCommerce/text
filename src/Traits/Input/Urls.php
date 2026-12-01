@@ -46,6 +46,7 @@ trait Urls {
 	 */
 	public static function url( mixed $value, bool $https_only = false ): string {
 		$value  = self::text( $value );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- This package runs without WordPress, where wp_parse_url() does not exist; PHP 8.3's parse_url() has none of the old inconsistencies wp_parse_url() papers over.
 		$scheme = parse_url( $value, PHP_URL_SCHEME );
 		$scheme = is_string( $scheme ) ? strtolower( $scheme ) : '';
 
@@ -76,6 +77,7 @@ trait Urls {
 	 * @return string Lower-cased `https://host[:port]`, or ''.
 	 */
 	public static function origin( mixed $value, bool $https_only = true ): string {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- This package runs without WordPress, where wp_parse_url() does not exist; PHP 8.3's parse_url() has none of the old inconsistencies wp_parse_url() papers over.
 		$parts = parse_url( is_scalar( $value ) ? trim( (string) $value ) : '' );
 
 		if ( ! is_array( $parts ) || isset( $parts['user'] ) || ! isset( $parts['host'] ) || '' === $parts['host'] ) {

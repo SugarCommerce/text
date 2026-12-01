@@ -45,6 +45,7 @@ trait Markup {
 	 * @return string
 	 */
 	public static function strip_tags( string $html ): string {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- This package runs without WordPress; <script> and <style> are removed with their contents first (without_code()), which is what wp_strip_all_tags() adds.
 		return trim( strip_tags( self::without_code( $html ) ) );
 	}
 

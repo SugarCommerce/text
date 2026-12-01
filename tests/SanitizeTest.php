@@ -416,6 +416,16 @@ final class SanitizeTest extends TestCase {
 		$this->assertSame( '…', Text::redact( '' ) );
 	}
 
+	public function test_an_email_address_keeps_its_first_letter_and_its_domain(): void {
+		$this->assertSame( 's…@example.com', Text::mask_email( 'sam.jones@example.com' ) );
+		$this->assertSame( '…@example.com', Text::mask_email( 's@example.com' ), 'One letter would be all of it.' );
+		$this->assertSame( 'j…@mail.example.co.uk', Text::mask_email( ' jo@mail.example.co.uk ' ) );
+		$this->assertSame( 'é…@exemple.fr', Text::mask_email( 'élodie@exemple.fr' ) );
+		$this->assertSame( '', Text::mask_email( '' ) );
+		$this->assertSame( Text::redact( 'not-an-address' ), Text::mask_email( 'not-an-address' ), 'Not an address: redacted.' );
+		$this->assertSame( 'a…@example.com', Text::mask_email( 'ab@cd@example.com' ), 'Split at the last @: the domain is after it.' );
+	}
+
 	/* ── number lists ───────────────────────────────────────────────── */
 
 	public function test_number_list_clamps_and_rounds(): void {

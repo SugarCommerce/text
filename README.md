@@ -85,6 +85,7 @@ Text::snake( 'HTMLParser' );       // "html_parser"
 ```php
 Text::mask( $licence_key );        // "AB12********3A9F" -- the length kept, for its owner
 Text::redact( $access_key );       // "AKIA…WXYZ" -- nothing about the length, for a list
+Text::mask_email( $email );         // "s…@example.com" -- which address, not one to write to
 ```
 
 ## Inside strings
