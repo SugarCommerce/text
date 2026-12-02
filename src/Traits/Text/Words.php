@@ -43,20 +43,32 @@ trait Words {
 	 *                           first and last. Pass it by name:
 	 *                           `Text::initials( $title, from_start: true )`.
 	 *
+	 * Only words with a letter or a number in them count, and each gives
+	 * its first letter or number: "Textures & FX" is TF, not T&, and
+	 * "(Live) Sessions" is LS. Text stored HTML-escaped ("Textures &amp; FX")
+	 * is read as it shows.
+	 *
 	 * @return string Uppercase; `?` when there is nothing usable.
 	 */
 	public static function initials( string $text, bool $from_start = false ): string {
+		$text  = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		$parts = preg_split( '/[\s\-_]+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+		$first = array();
 
-		if ( array() === $parts ) {
+		foreach ( $parts as $part ) {
+			if ( 1 === preg_match( '/[\p{L}\p{N}]/u', $part, $match ) ) {
+				$first[] = $match[0];
+			}
+		}
+
+		if ( array() === $first ) {
 			return '?';
 		}
 
-		$initials = mb_strtoupper( mb_substr( $parts[0], 0, 1 ) );
+		$initials = mb_strtoupper( $first[0] );
 
-		if ( count( $parts ) > 1 ) {
-			$second    = $from_start ? $parts[1] : $parts[ count( $parts ) - 1 ];
-			$initials .= mb_strtoupper( mb_substr( $second, 0, 1 ) );
+		if ( count( $first ) > 1 ) {
+			$initials .= mb_strtoupper( $from_start ? $first[1] : $first[ count( $first ) - 1 ] );
 		}
 
 		return $initials;

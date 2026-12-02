@@ -126,6 +126,21 @@ final class StringsTest extends TestCase {
 	}
 
 	/**
+	 * Two initials, from words with a letter or a number in them: a symbol
+	 * standing as a word is not one, and escaped text reads as it shows.
+	 */
+	public function test_initials_skip_symbols(): void {
+		$this->assertSame( 'TF', Text::initials( 'Textures & FX', from_start: true ) );
+		$this->assertSame( 'TF', Text::initials( 'Textures &amp; FX', from_start: true ) );
+		$this->assertSame( 'HT', Text::initials( 'House + Techno' ) );
+		$this->assertSame( 'LS', Text::initials( '(Live) Sessions' ) );
+		$this->assertSame( 'TE', Text::initials( 'Trance Essentials Vol 1', from_start: true ) );
+		$this->assertSame( 'DS', Text::initials( 'Dave Michael Sherlock' ) );
+		$this->assertSame( 'É', Text::initials( 'Émile' ) );
+		$this->assertSame( '?', Text::initials( '& —' ) );
+	}
+
+	/**
 	 * Case conversion.
 	 */
 	public function test_case_conversion(): void {
