@@ -346,13 +346,27 @@ Color::ratio( '#d0ecfb', '#0d5e8c' );     // 5.7 -- null when either is not a co
 Color::readable( $text, $background );    // WCAG AA: 4.5, or 3 with large: true
 ```
 
+### Tiles
+
+An icon or a set of initials sits on a tile, and every screen that draws one has to agree on its two colours. `Tile`
+answers with them, keyed as CSS keys them; the drawing is the caller's.
+
+```php
+use SugarCommerce\Text\Display\Tile;
+
+Tile::colour( $term->color );             // the chosen colour and black or white on it; the neutral grey for ''
+Tile::pair( Avatar::swatch( $email ) );   // a palette pair: the tint behind, the shade on top
+Tile::monogram( 'Trance Essentials Vol 1', '#6d28d9', from_start: true );
+// array( 'initials' => 'TE', 'background' => '#6d28d9', 'color' => '#ffffff' )
+```
+
 ## Layout
 
 * `src/`: one class a job, all static (`Text`, `Strings`, `Numbers`, `Bytes`,
   `Duration`, `FileType`, `Input`, `Search`, `Csv`, `CsvReader`, `Slug`, `Booleans`); `Text` and
   `Input` keep one trait per job in `src/Traits/<Class>/`.
-* `src/Display/`: pictures drawn from data, `Avatar`, `Color`, `Palette` and
-  `Sparkline`.
+* `src/Display/`: pictures drawn from data, `Avatar`, `Color`, `Palette`,
+  `Sparkline` and `Tile`.
 * `src/Models/`: data shapes. `Pagination.php` is the result of a paged query,
   with everything a view needs to draw its controls.
 
