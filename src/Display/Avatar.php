@@ -230,6 +230,133 @@ final readonly class Avatar {
 	}
 
 	/**
+	 * A monogram as an SVG file of its own, for an `<img>` or an address.
+	 *
+	 * The letters and the pair {@see self::monogram_svg()} draws inline, as
+	 * a whole document: square, because a stylesheet rounds an avatar and
+	 * not its file, and the letters in the system's sans-serif, because an
+	 * image cannot load the page's font. On a dark screen
+	 * (`prefers-color-scheme`) the two colours change places -- the tint on
+	 * the shade reads exactly as well as the shade on the tint -- so a pale
+	 * tile does not glare out of a dark page.
+	 *
+	 * ```php
+	 * file_put_contents( $path, Avatar::monogram_document( Avatar::initials( $name, $email ), Avatar::swatch( $email, $name ) ) );
+	 * ```
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string                             $initials From initials(); empty draws the figure of a person.
+	 * @param array{tint: string, shade: string} $colour   From swatch().
+	 * @param int                                $size     Its own width and height, 12 to 1024. A drawing,
+	 *                                                     so it is sharp at any size it is shown.
+	 *
+	 * @return string The SVG document.
+	 */
+	public static function monogram_document( string $initials, array $colour, int $size = 256 ): string {
+		$size  = max( 12, min( 1024, $size ) );
+		$tint  = Color::hex( $colour['tint'] ?? '', Palette::NEUTRAL['tint'] );
+		$shade = Color::hex( $colour['shade'] ?? '', Palette::NEUTRAL['shade'] );
+
+		if ( '' !== $initials ) {
+			$mark = sprintf(
+				'<text class="l" x="50" y="50" dy=".35em" text-anchor="middle" font-family="system-ui,-apple-system,\'Segoe UI\',Roboto,\'Helvetica Neue\',Arial,sans-serif" font-size="%s" font-weight="600">%s</text>',
+				mb_strlen( $initials ) > 1 ? '40' : '46',
+				self::esc( $initials )
+			);
+		} else {
+			$mark = '<g class="l"><circle cx="50" cy="38" r="17"/><path d="M20 100a30 30 0 0 1 60 0z"/></g>';
+		}
+
+		return sprintf(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%1$d" viewBox="0 0 100 100"><style>.t{fill:%2$s}.l{fill:%3$s}@media (prefers-color-scheme:dark){.t{fill:%3$s}.l{fill:%2$s}}</style><rect class="t" width="100" height="100"/>%4$s</svg>',
+			$size,
+			$tint,
+			$shade,
+			$mark
+		);
+	}
+
+	/**
+	 * A monogram as a PNG, for somewhere that takes no SVG.
+	 *
+	 * An email, or a service that fetches a picture by its address and
+	 * accepts only photographs' formats -- Gravatar's own `d=` fallback is
+	 * one. The light version of {@see self::monogram_document()}, as a
+	 * raster: it cannot follow a dark screen.
+	 *
+	 * The letters need a TrueType font, and one that has them: Latin from
+	 * a Latin font, and a script the font lacks comes out as boxes. Asking
+	 * whether the font has the script is the caller's -- pass '' for the
+	 * figure of a person instead.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string                             $initials From initials(); empty draws the figure of a person.
+	 * @param array{tint: string, shade: string} $colour   From swatch().
+	 * @param int                                $size     Width and height in pixels, 16 to 1024.
+	 * @param string                             $font     Path to a TrueType font, for the letters.
+	 *
+	 * @return string The PNG's bytes; '' without GD, or with letters and no
+	 *                FreeType or no readable font.
+	 */
+	public static function monogram_png( string $initials, array $colour, int $size = 256, string $font = '' ): string {
+		if ( ! function_exists( 'imagecreatetruecolor' ) || ! function_exists( 'imagepng' ) ) {
+			return '';
+		}
+
+		if ( '' !== $initials && ( ! function_exists( 'imagettftext' ) || '' === $font || ! is_readable( $font ) ) ) {
+			return '';
+		}
+
+		$size  = max( 16, min( 1024, $size ) );
+		$tint  = Color::rgb( Color::hex( $colour['tint'] ?? '', Palette::NEUTRAL['tint'] ) ) ?? array( 233, 234, 238 );
+		$shade = Color::rgb( Color::hex( $colour['shade'] ?? '', Palette::NEUTRAL['shade'] ) ) ?? array( 93, 100, 112 );
+
+		// Drawn at twice the size and shrunk, so the curves are smooth.
+		$big    = $size * 2;
+		$canvas = imagecreatetruecolor( $big, $big );
+		$image  = imagecreatetruecolor( $size, $size );
+
+		if ( false === $canvas || false === $image ) {
+			return '';
+		}
+
+		imagefilledrectangle( $canvas, 0, 0, $big - 1, $big - 1, (int) imagecolorallocate( $canvas, $tint[0], $tint[1], $tint[2] ) );
+
+		$ink = (int) imagecolorallocate( $canvas, $shade[0], $shade[1], $shade[2] );
+
+		if ( '' !== $initials ) {
+			// The same share of the tile as the SVG's letters, in points
+			// (GD reads a font size at 96 dots an inch), centred on what
+			// the letters cover.
+			$points = $big * ( mb_strlen( $initials ) > 1 ? 0.4 : 0.46 ) * 0.75;
+			$box    = imagettfbbox( $points, 0, $font, $initials );
+
+			if ( false === $box ) {
+				return '';
+			}
+
+			$x = (int) round( $big / 2 - ( $box[0] + $box[2] ) / 2 );
+			$y = (int) round( $big / 2 - ( $box[1] + $box[7] ) / 2 );
+
+			imagettftext( $canvas, $points, 0, $x, $y, $ink, $font, $initials );
+		} else {
+			$unit = $big / 100;
+
+			imagefilledellipse( $canvas, (int) round( 50 * $unit ), (int) round( 38 * $unit ), (int) round( 34 * $unit ), (int) round( 34 * $unit ), $ink );
+			imagefilledarc( $canvas, (int) round( 50 * $unit ), $big, (int) round( 60 * $unit ), (int) round( 60 * $unit ), 180, 360, $ink, IMG_ARC_PIE );
+		}
+
+		imagecopyresampled( $image, $canvas, 0, 0, 0, 0, $size, $size, $big, $big );
+
+		ob_start();
+		imagepng( $image, null, 9 );
+
+		return (string) ob_get_clean();
+	}
+
+	/**
 	 * Build an avatar.
 	 *
 	 * @since 1.0.0

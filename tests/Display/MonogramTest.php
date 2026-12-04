@@ -119,7 +119,6 @@ final class MonogramTest extends TestCase {
 		$this->assertSame( $fallback, Palette::clean( array(), $fallback ) );
 		$this->assertSame( $fallback, Palette::clean( 'nonsense', $fallback ) );
 		$this->assertSame( array(), Palette::clean( null ) );
-
 	}
 
 	/**
@@ -197,7 +196,10 @@ final class MonogramTest extends TestCase {
 	 * Labelled when asked, styled, clamped, escaped; a figure for nobody.
 	 */
 	public function test_monogram_options(): void {
-		$labelled = Avatar::monogram_svg( 'A"', Palette::NEUTRAL, 32, array( 'label' => 'Ada & "Co"', 'style' => 'margin:0' ) );
+		$labelled = Avatar::monogram_svg( 'A"', Palette::NEUTRAL, 32, array(
+			'label' => 'Ada & "Co"',
+			'style' => 'margin:0',
+		) );
 
 		$this->assertStringContainsString( 'role="img" aria-label="Ada &amp; &quot;Co&quot;"', $labelled );
 		$this->assertStringNotContainsString( 'aria-hidden', $labelled );
@@ -230,6 +232,81 @@ final class MonogramTest extends TestCase {
 
 		$this->assertStringContainsString( 'fill="#abcdef"', $own );
 		$this->assertStringContainsString( 'fill="#123456"', $own );
+	}
+
+	/**
+	 * A monogram as a file: square, the pair swapped on a dark screen, escaped.
+	 */
+	public function test_a_monogram_document(): void {
+		$colour   = Avatar::swatch( 'ada@example.test' );
+		$document = Avatar::monogram_document( 'AL', $colour, 128 );
+
+		$this->assertStringStartsWith( '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 100 100">', $document );
+		$this->assertStringContainsString( '.t{fill:' . $colour['tint'] . '}.l{fill:' . $colour['shade'] . '}', $document );
+		$this->assertStringContainsString( '@media (prefers-color-scheme:dark){.t{fill:' . $colour['shade'] . '}.l{fill:' . $colour['tint'] . '}}', $document );
+		$this->assertStringContainsString( 'font-size="40" font-weight="600">AL</text>', $document );
+		$this->assertStringNotContainsString( 'border-radius', $document );
+		$this->assertStringEndsWith( '</svg>', $document );
+
+		// It is a well-formed document on its own.
+		$this->assertNotFalse( simplexml_load_string( $document ) );
+
+		// One letter a little larger; nobody a figure; letters are text.
+		$this->assertStringContainsString( 'font-size="46"', Avatar::monogram_document( 'A', $colour ) );
+		$this->assertStringContainsString( '<circle', Avatar::monogram_document( '', $colour ) );
+		$this->assertStringContainsString( '>&lt;b&gt;</text>', Avatar::monogram_document( '<b>', $colour ) );
+
+		// What is not a colour is the neutral grey; the size is clamped.
+		$broken = Avatar::monogram_document( 'A', array(
+			'tint' => 'url(x)',
+			'shade' => '";}',
+		) );
+
+		$this->assertStringContainsString( '.t{fill:' . Palette::NEUTRAL['tint'] . '}', $broken );
+		$this->assertStringContainsString( 'width="1024"', Avatar::monogram_document( 'A', $colour, 5000 ) );
+	}
+
+	/**
+	 * A monogram as a PNG: the size asked for, the tint behind, and nothing
+	 * for letters it has no font to draw.
+	 */
+	public function test_a_monogram_png(): void {
+		if ( ! function_exists( 'imagecreatefromstring' ) ) {
+			$this->markTestSkipped( 'No GD.' );
+		}
+
+		$colour = Avatar::swatch( 'ada@example.test' );
+		$figure = Avatar::monogram_png( '', $colour, 64 );
+		$image  = imagecreatefromstring( $figure );
+
+		$this->assertStringStartsWith( "\x89PNG", $figure );
+		$this->assertNotFalse( $image );
+		$this->assertSame( 64, imagesx( $image ) );
+		$this->assertSame( 64, imagesy( $image ) );
+
+		// The corner is the tint.
+		$this->assertSame( $colour['tint'], sprintf( '#%06x', imagecolorat( $image, 1, 1 ) & 0xFFFFFF ) );
+
+		// Letters need a font.
+		$this->assertSame( '', Avatar::monogram_png( 'AL', $colour, 64 ) );
+		$this->assertSame( '', Avatar::monogram_png( 'AL', $colour, 64, '/no/such/font.ttf' ) );
+
+		$font = '/System/Library/Fonts/Supplemental/Arial.ttf';
+
+		if ( function_exists( 'imagettftext' ) && is_readable( $font ) ) {
+			$letters = imagecreatefromstring( Avatar::monogram_png( 'AL', $colour, 64, $font ) );
+
+			$this->assertNotFalse( $letters );
+
+			// Some of the shade where the letters are.
+			$inked = 0;
+
+			for ( $x = 8; $x < 56; $x++ ) {
+				$inked += ( imagecolorat( $letters, $x, 32 ) & 0xFFFFFF ) !== ( imagecolorat( $letters, 1, 1 ) & 0xFFFFFF ) ? 1 : 0;
+			}
+
+			$this->assertGreaterThan( 4, $inked );
+		}
 	}
 
 	/**

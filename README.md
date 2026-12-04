@@ -319,6 +319,13 @@ use SugarCommerce\Text\Display\Sparkline;
 echo Avatar::monogram( 'Ada Lovelace', 'ada@example.com', 32, array( 'class' => 'myplugin-avatar' ) );
 Avatar::svg( 'Trance Essentials', 200, from_start: true );   // a data: URI placeholder for an <img>
 
+// The same monogram as a file of its own: an SVG that swaps its two colours on a dark screen,
+// or a PNG (light only) for somewhere that takes no SVG -- an email, Gravatar's d= fallback.
+$letters = Avatar::initials( 'Ada Lovelace', 'ada@example.com' );
+$colour  = Avatar::swatch( 'ada@example.com', 'Ada Lovelace' );
+file_put_contents( $svg_path, Avatar::monogram_document( $letters, $colour ) );
+file_put_contents( $png_path, Avatar::monogram_png( $letters, $colour, 256, $ttf_font ) ); // '' without GD or a font
+
 $palette = Palette::clean( apply_filters( 'myplugin_palette', Palette::sweet() ), Palette::sweet() );
 
 // A line with a fading fill, as inline SVG: no script, no canvas.
