@@ -67,6 +67,7 @@ Text::dash( $maybe_empty );                    // the value, or an em dash -- 0 
 Text::initials( 'Dave Michael Sherlock' );     // "DS" -- first and last, for a person
 Text::initials( 'Trance Vol 1', from_start: true ); // "TV" -- first two, for a title
 Text::acronym( 'Acme Trading Co' );            // "ATC" -- one from every word
+Text::short_name( 'Pat Buyer' );                // "Pat B." -- a name shown to strangers
 ```
 
 ## Case
@@ -160,6 +161,7 @@ use SugarCommerce\Text\Input;
 Input::visible( "invoice\u{202E}txt.exe" );    // "invoicetxt.exe" -- bidi, zero-width, tag block out
 Input::text( $name, 60 );                       // one line, nothing invisible, 60 characters at most
 Input::multiline( $note, 2000, 50 );            // lines kept, blank runs one blank line
+Input::plain( $review, 5000 );                  // multiline() with the tags (and <script>) taken out
 Input::truncate( $html, 20000 );                // trimmed and capped, inside untouched
 Input::key( $status );                          // sanitize_key() without WordPress
 Input::digits( '+44 (0)20 7946' );              // "440207946"

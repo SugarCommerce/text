@@ -936,4 +936,14 @@ final class FormatTest extends TestCase {
 
 		iterator_to_array( Csv::read( sys_get_temp_dir() . '/no-such-file-' . bin2hex( random_bytes( 4 ) ) . '.csv' ) );
 	}
+
+	public function test_short_name(): void {
+		$this->assertSame( 'Pat B.', Text::short_name( 'Pat Buyer' ) );
+		$this->assertSame( 'Ana É.', Text::short_name( '  Ana   María  Éclair ' ) );
+		$this->assertSame( 'Cher', Text::short_name( 'Cher' ) );
+		$this->assertSame( 'sam', Text::short_name( '', 'sam@example.com' ) );
+		$this->assertSame( '', Text::short_name( '', 'not-an-address' ) );
+		$this->assertSame( 'Jo', Text::short_name( 'Jo (!!)' ) );
+		$this->assertSame( 'Abc D.', Text::short_name( 'Abcdef Doe', '', 3 ) );
+	}
 }

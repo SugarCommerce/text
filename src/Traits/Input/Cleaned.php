@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Text\Traits\Input;
 
+use SugarCommerce\Text\Text;
+
 /**
  * Trait Cleaned
  *
@@ -150,6 +152,30 @@ trait Cleaned {
 		}
 
 		return $max_length > 0 ? rtrim( mb_substr( $value, 0, $max_length ) ) : $value;
+	}
+
+	/**
+	 * Plain text from something somebody typed, where markup is not
+	 * wanted: tags (and what is inside <script> and <style>) taken out,
+	 * then as multiline() -- line breaks kept, blank lines at most one
+	 * in a row, within the length.
+	 *
+	 * For a review, a question, a note: words that are shown back as
+	 * text, never as HTML.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $value      What was typed.
+	 * @param int   $max_length Characters at most; 0 for no limit.
+	 *
+	 * @return string
+	 */
+	public static function plain( mixed $value, int $max_length = 0 ): string {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+
+		return self::multiline( Text::strip_tags( (string) $value ), $max_length );
 	}
 
 	/**

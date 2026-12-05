@@ -237,4 +237,11 @@ final class InputTest extends TestCase {
 		$this->assertSame( 'one', Input::multiline( "one\ntwo", 4 ) );
 		$this->assertSame( '', Input::multiline( array() ) );
 	}
+
+	public function test_plain_takes_out_markup_and_keeps_lines(): void {
+		$this->assertSame( "Great kit.\n\nWorth it", Input::plain( "<p>Great <b>kit</b>.</p>\n\n\n\n<script>alert(1)</script>Worth it" ) );
+		$this->assertSame( 'Five', Input::plain( 'Five stars', 4 ) );
+		$this->assertSame( '', Input::plain( array( 'x' ) ) );
+		$this->assertSame( 'a < b', Input::plain( 'a < b' ) );
+	}
 }

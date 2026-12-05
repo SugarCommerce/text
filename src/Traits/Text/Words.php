@@ -75,6 +75,44 @@ trait Words {
 	}
 
 	/**
+	 * A person's name as a public page shows it: the first name and the
+	 * last name's initial, `Pat Buyer` → `Pat B.`.
+	 *
+	 * For a name shown to strangers -- a review, an answer -- where the
+	 * full name says more than it needs to. A single name is kept as it
+	 * is; with no name, the part of the email address before the @. Each
+	 * part is at most `$max` characters.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $name  The full name.
+	 * @param string $email Their email address, for when there is no name.
+	 * @param int    $max   Characters at most for the first name or the
+	 *                      address's part.
+	 *
+	 * @return string '' when there is neither.
+	 */
+	public static function short_name( string $name, string $email = '', int $max = 60 ): string {
+		$name  = html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$parts = preg_split( '/\s+/u', trim( $name ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+		$max   = max( 1, $max );
+
+		if ( array() === $parts ) {
+			$local = strstr( trim( $email ), '@', true );
+
+			return false !== $local ? mb_substr( $local, 0, $max ) : '';
+		}
+
+		$first = mb_substr( (string) $parts[0], 0, $max );
+
+		if ( count( $parts ) < 2 || 1 !== preg_match( '/[\p{L}\p{N}]/u', (string) end( $parts ), $initial ) ) {
+			return $first;
+		}
+
+		return $first . ' ' . mb_strtoupper( $initial[0] ) . '.';
+	}
+
+	/**
 	 * The first letter of every word: `Acme Trading Co` → `ATC`.
 	 *
 	 * initials() answers "which two letters stand for this", and picks them;
