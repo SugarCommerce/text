@@ -16,7 +16,9 @@ namespace SugarCommerce\Text\Traits\Text;
  * Trait Cases
  *
  * humanize() for a machine key shown as a label; name_case(), title()
- * and sentence() for people's text; camel() and snake() for code.
+ * and sentence() for people's text; upper_first() and lower_first() for
+ * a word put at or taken from the start of a sentence; camel() and
+ * snake() for code.
  *
  * @since 1.0.0
  */
@@ -55,7 +57,7 @@ trait Cases {
 			return '';
 		}
 
-		$words[0] = mb_strtoupper( mb_substr( $words[0], 0, 1 ) ) . mb_substr( $words[0], 1 );
+		$words[0] = self::upper_first( $words[0] );
 
 		return implode( ' ', $words );
 	}
@@ -116,9 +118,43 @@ trait Cases {
 	 * @return string
 	 */
 	public static function sentence( string $text ): string {
-		$text = mb_strtolower( $text );
+		return self::upper_first( mb_strtolower( $text ) );
+	}
 
+	/**
+	 * The first letter in capitals and the rest as it is: `élan` →
+	 * `Élan`, `iPhone case` → `IPhone case`.
+	 *
+	 * ucfirst() for any script: ucfirst() changes one byte, so a word
+	 * starting with `é` -- two bytes -- is left as it was. PHP 8.4's
+	 * mb_ucfirst() is this; 8.3 has none.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $text Source text.
+	 *
+	 * @return string
+	 */
+	public static function upper_first( string $text ): string {
 		return mb_strtoupper( mb_substr( $text, 0, 1 ) ) . mb_substr( $text, 1 );
+	}
+
+	/**
+	 * The first letter in lower case and the rest as it is: `Élan` →
+	 * `élan`.
+	 *
+	 * lcfirst() for any script, as upper_first() is ucfirst(). For a
+	 * phrase put after other words ("Checked: card refused"), and only
+	 * where its first word is not a name.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $text Source text.
+	 *
+	 * @return string
+	 */
+	public static function lower_first( string $text ): string {
+		return mb_strtolower( mb_substr( $text, 0, 1 ) ) . mb_substr( $text, 1 );
 	}
 
 	/**

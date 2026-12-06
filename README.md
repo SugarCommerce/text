@@ -77,6 +77,8 @@ Text::humanize( 'track_BPM' );     // "Track BPM" -- sentence case, capitals kep
 Text::name_case( 'GEORGE HILL' );  // "George Hill"
 Text::title( 'élan vital' );       // "Élan Vital"
 Text::sentence( 'HELLO THERE' );   // "Hello there"
+Text::upper_first( 'élan VITAL' ); // "Élan VITAL" -- ucfirst() for any script; PHP 8.3 has no mb_ucfirst()
+Text::lower_first( 'Checked' );    // "checked" -- for a phrase put after other words
 Text::camel( 'order_total' );      // "orderTotal"
 Text::snake( 'HTMLParser' );       // "html_parser"
 ```
@@ -101,6 +103,8 @@ Strings::replace_last( '-', ' – ', $title );
 Strings::between( '[', ']', 'Order [ABC-12] paid' );               // "ABC-12"
 Strings::split( 'a, b,,c' );                                        // ['a', 'b', '', 'c']
 Strings::from( $anything );                                         // JSON for an array, never "Array"
+Strings::reduce_whitespace( "Deep\u{00A0}House \n" );               // "Deep House" -- Unicode spaces too
+Strings::words( "Ada\u{00A0}Lovelace" );                             // ['Ada', 'Lovelace']
 ```
 
 ## Numbers

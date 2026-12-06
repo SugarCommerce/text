@@ -237,14 +237,18 @@ final readonly class Strings {
 	/**
 	 * Every run of whitespace as one space, and the ends trimmed.
 	 *
+	 * Whitespace is Unicode's: a no-break space and an em space are spaces,
+	 * as a pasted name or title has them -- `"Deep\u{00A0}House "` is
+	 * `Deep House`.
+	 *
 	 * @since 1.0.0
 	 *
 	 * @param string $value The string.
 	 *
-	 * @return string
+	 * @return string '' for a string that is not valid UTF-8.
 	 */
 	public static function reduce_whitespace( string $value ): string {
-		return (string) preg_replace( '/\s+/', ' ', trim( $value ) );
+		return trim( (string) preg_replace( '/\s+/u', ' ', $value ) );
 	}
 
 	/**
@@ -318,15 +322,16 @@ final readonly class Strings {
 	 * The words of a string, split on any run of whitespace.
 	 *
 	 * Punctuation stays with the word it is attached to. A word that is
-	 * `0` is a word.
+	 * `0` is a word. Whitespace is Unicode's, as reduce_whitespace()'s is:
+	 * `"Ada\u{00A0}Lovelace"` is two words.
 	 *
 	 * @since 1.0.0
 	 *
 	 * @param string $value The string.
 	 *
-	 * @return list<string>
+	 * @return list<string> None for a string that is not valid UTF-8.
 	 */
 	public static function words( string $value ): array {
-		return array_values( array_filter( preg_split( '/\s+/', $value ) ?: array(), static fn( string $word ): bool => '' !== $word ) );
+		return array_values( array_filter( preg_split( '/\s+/u', $value ) ?: array(), static fn( string $word ): bool => '' !== $word ) );
 	}
 }

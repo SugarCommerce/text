@@ -189,6 +189,29 @@ final class StringsTest extends TestCase {
 	}
 
 	/**
+	 * Whitespace is Unicode's: a no-break space or an em space pasted in is
+	 * a space, at either end too, and text that is not UTF-8 is nothing.
+	 */
+	public function test_reduce_whitespace_knows_unicode_spaces(): void {
+		$this->assertSame( 'a b c', Strings::reduce_whitespace( "  a \t\n b  c  " ) );
+		$this->assertSame( 'a b c', Strings::reduce_whitespace( "a\u{00A0}b\u{2003}c" ) );
+		$this->assertSame( 'Deep House', Strings::reduce_whitespace( "\u{00A0}Deep House\u{00A0}" ), 'Trimmed after, so a no-break space at an end goes.' );
+		$this->assertSame( '', Strings::reduce_whitespace( " \n " ) );
+		$this->assertSame( '', Strings::reduce_whitespace( "a\xffb" ), 'Not UTF-8.' );
+	}
+
+	/**
+	 * words() splits on the same whitespace.
+	 */
+	public function test_words_split_on_unicode_spaces(): void {
+		$this->assertSame( [ 'Ada', 'Lovelace' ], Strings::words( "Ada\u{00A0}Lovelace" ) );
+		$this->assertSame( [ 'Ada', 'Lovelace' ], Strings::words( " Ada \t Lovelace " ) );
+		$this->assertSame( [ 'Cher' ], Strings::words( 'Cher' ) );
+		$this->assertSame( [], Strings::words( '' ) );
+		$this->assertSame( [], Strings::words( "\xff" ), 'Not UTF-8.' );
+	}
+
+	/**
 	 * to_words and to_lines split sensibly.
 	 */
 	public function test_splitting(): void {
@@ -322,6 +345,21 @@ final class StringsTest extends TestCase {
 		$this->assertSame( 'Élan Vital', Text::title( 'élan VITAL' ) );
 		$this->assertSame( 'Élan vital', Text::sentence( 'éLAN VITAL' ) );
 		$this->assertSame( '', Text::sentence( '' ) );
+	}
+
+	/**
+	 * upper_first() and lower_first() change the first letter whatever its
+	 * script, and leave the rest as it is.
+	 */
+	public function test_first_letter_up_and_down_in_any_script(): void {
+		$this->assertSame( 'Élan VITAL', Text::upper_first( 'élan VITAL' ) );
+		$this->assertSame( 'Stripe account', Text::upper_first( 'stripe account' ) );
+		$this->assertSame( 'Ñandú', Text::upper_first( 'ñandú' ) );
+		$this->assertSame( '', Text::upper_first( '' ) );
+
+		$this->assertSame( 'élan Vital', Text::lower_first( 'Élan Vital' ) );
+		$this->assertSame( 'checked an hour ago', Text::lower_first( 'Checked an hour ago' ) );
+		$this->assertSame( '', Text::lower_first( '' ) );
 	}
 }
 
