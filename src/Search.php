@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Search
- *
  * Somebody searching a list of their own files remembers roughly what a thing
  * is called, not how they spelled it the day they named it: "license" for
  * "Licence Agreement.pdf", "drive master" for "Midnight Drive - Master.wav".
@@ -198,6 +196,7 @@ final readonly class Search {
 	 *                                         already split.
 	 *
 	 * @return list<string>
+	 * @since 1.0.0
 	 */
 	private static function terms( string|array $query ): array {
 		$terms = is_string( $query ) ? self::words( $query ) : $query;
@@ -212,6 +211,7 @@ final readonly class Search {
 	 * @param array<int, string> $words Folded words of the name.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function near( string $term, array $words ): bool {
 		$length = mb_strlen( $term );
@@ -245,6 +245,7 @@ final readonly class Search {
 	 * @param list<string> $b The other's.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function one_edit( array $a, array $b ): bool {
 		$m = count( $a );
@@ -290,6 +291,7 @@ final readonly class Search {
 	 * @param mixed $value The field.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function text( mixed $value ): string {
 		return is_scalar( $value ) || $value instanceof \Stringable ? (string) $value : '';

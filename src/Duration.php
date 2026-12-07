@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Duration
- *
  * A length of time, in three registers.
  *
  * `clock()` for media, where alignment matters and the reader is
@@ -178,6 +176,7 @@ final readonly class Duration {
 	 * @param float $seconds Seconds.
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	private static function whole( float $seconds ): ?int {
 		$rounded = round( $seconds );

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Display;
 
 /**
- * Class Palette
- *
  * A palette here is a list of colours by key, each a `name` for people and
  * two hex colours of one hue: a `tint` pale enough to sit behind text and a
  * `shade` deep enough to be that text. White letters on a pastel cannot be

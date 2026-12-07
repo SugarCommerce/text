@@ -15,8 +15,6 @@ namespace SugarCommerce\Text\Traits\Input;
 use SugarCommerce\Text\Booleans;
 
 /**
- * Trait Bounded
- *
  * A switch read the way a person meant it; whole numbers, limits and
  * offsets that cannot run past their bounds; a list of numbers a script
  * sent back.

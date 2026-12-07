@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class FileType
- *
  * Maps a filename or MIME type to a coarse kind, for grouping, filtering
  * and choosing an icon.
  *

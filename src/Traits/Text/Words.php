@@ -15,8 +15,6 @@ namespace SugarCommerce\Text\Traits\Text;
 use SugarCommerce\Text\Strings;
 
 /**
- * Trait Words
- *
  * Text made from words and counts the way a person writes it.
  *
  * @since 1.0.0

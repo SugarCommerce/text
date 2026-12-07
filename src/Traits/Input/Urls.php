@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Input;
 
 /**
- * Trait Urls
- *
  * Other schemes refused, so a value cannot become script in an href.
  *
  * @since 1.0.0

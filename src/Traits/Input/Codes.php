@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Input;
 
 /**
- * Trait Codes
- *
  * A value that is only any use exactly as it should be -- a hash, an id
  * with a prefix, a code somebody pasted, JSON to keep -- is that or ''.
  *

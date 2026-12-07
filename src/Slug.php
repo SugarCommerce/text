@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Slug
- *
  * Turns a title into something safe for a URL.
  *
  * Transliterates rather than stripping, so `Naïve Café` becomes

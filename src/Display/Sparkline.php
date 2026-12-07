@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Display;
 
 /**
- * Class Sparkline
- *
  * A line with a fading fill under it: a product's sales in a list column, a
  * month of revenue on a dashboard, what a discount has earned in a panel.
  *
@@ -257,6 +255,7 @@ final readonly class Sparkline {
 	 * @param array<array-key, mixed> $values Figures.
 	 *
 	 * @return list<float>
+	 * @since 1.0.0
 	 */
 	private static function numbers( array $values ): array {
 		return array_map( static fn( mixed $value ): float => is_numeric( $value ) ? (float) $value : 0.0, array_values( $values ) );
@@ -268,6 +267,7 @@ final readonly class Sparkline {
 	 * @param mixed $padding One number, or an array of sides.
 	 *
 	 * @return array{top: float, right: float, bottom: float, left: float}
+	 * @since 1.0.0
 	 */
 	private static function padding( mixed $padding ): array {
 		if ( is_array( $padding ) ) {
@@ -295,6 +295,7 @@ final readonly class Sparkline {
 	 * @param float $number The number.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function number( float $number ): string {
 		return (string) round( $number, 4 );
@@ -306,6 +307,7 @@ final readonly class Sparkline {
 	 * @param string $classes Classes.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function class_attr( string $classes ): string {
 		$classes = trim( $classes );
@@ -319,6 +321,7 @@ final readonly class Sparkline {
 	 * @param string $text Text.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function attr( string $text ): string {
 		return htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false );

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Text;
 
 /**
- * Trait Masking
- *
  * mask() keeps the length and both ends; redact() keeps neither the
  * length nor more than a few characters.
  *

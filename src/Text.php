@@ -19,8 +19,6 @@ use SugarCommerce\Text\Traits\Text\Shortening;
 use SugarCommerce\Text\Traits\Text\Words;
 
 /**
- * Class Text
- *
  * Everything here returns plain text and escapes nothing. Escape at the
  * point of output, for the encoding of the place it is going — these
  * results are as safe to escape as their inputs were, and no safer.

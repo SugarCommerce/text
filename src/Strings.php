@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Strings
- *
  * The string operations PHP stops short of: testing against several needles
  * at once, matching a list of patterns, replacing only the first or the last
  * occurrence, pulling out what sits between two markers, and splitting into

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Text;
 
 /**
- * Trait Markup
- *
  * Tags out, script and style with what is inside them; a typed field as
  * its paragraphs.
  *
@@ -62,6 +60,7 @@ trait Markup {
 	 * @param string $html Markup.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function without_code( string $html ): string {
 		$text = '';

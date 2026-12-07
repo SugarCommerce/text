@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class MissingColumns
- *
  * Thrown by {@see Csv::read()} before the first row, so a file in the wrong
  * format is refused as a whole instead of being read as thousands of rows
  * of blanks. Carries which columns were missing, for the message.
@@ -24,6 +22,8 @@ namespace SugarCommerce\Text;
 final class MissingColumns extends \UnexpectedValueException {
 
 	/**
+	 * The error for a header without some of the columns asked for.
+	 *
 	 * @since 1.0.0
 	 *
 	 * @param list<string> $missing The required columns the header lacks.

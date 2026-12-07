@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Bytes
- *
  * Formats and parses byte counts.
  *
  * Two conventions exist and both are correct depending on who is asking.
@@ -214,6 +212,7 @@ final readonly class Bytes {
 	 * @param float $value Value.
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	private static function whole( float $value ): ?int {
 		$rounded = round( $value );

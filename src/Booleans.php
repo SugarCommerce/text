@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Booleans
- *
  * A settings screen shows "Yes", a status column shows "Enabled", a debug
  * panel shows "true". All three are the same value and none of them is
  * `var_export()`.

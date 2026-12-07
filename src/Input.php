@@ -21,8 +21,6 @@ use SugarCommerce\Text\Traits\Input\Lists;
 use SugarCommerce\Text\Traits\Input\Urls;
 
 /**
- * Class Input
- *
  * A value arrives from a form, a query string, a webhook or a column, and
  * what it is going to be -- a key, a switch, a count, a string no longer
  * than the column that keeps it -- is known before it gets there. These

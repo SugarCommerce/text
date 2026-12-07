@@ -15,8 +15,6 @@ namespace SugarCommerce\Text\Traits\Text;
 use SugarCommerce\Text\Strings;
 
 /**
- * Trait Shortening
- *
  * At a word, at an exact character, at both ends, or as a one-line
  * summary. Counts characters, not bytes.
  *

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Input;
 
 /**
- * Trait Fields
- *
  * A line, a few lines or markup on its way into a column: put through the
  * WordPress function a form field's value goes through, then cut to the
  * column's length counting characters. The one part of Input that needs

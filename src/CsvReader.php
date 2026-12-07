@@ -41,6 +41,8 @@ use WP_Error;
  * **A row with the wrong number of columns.** It used to be handed on as a
  * numerically indexed array while every other row was keyed by header, so the
  * code reading `$row['sku']` got nothing, said nothing, and imported a blank.
+ *
+ * @since 1.0.0
  */
 final class CsvReader {
 
@@ -87,11 +89,15 @@ final class CsvReader {
 	private string $enclosure;
 
 	/**
-	 * Construct.
+	 * A reader for one file; nothing is read until it is asked for.
+	 *
+	 * An empty delimiter or enclosure is read as the comma and the double
+	 * quote.
 	 *
 	 * @param string $path      The file.
 	 * @param string $delimiter How it separates values.
 	 * @param string $enclosure How it quotes them.
+	 * @since 1.0.0
 	 */
 	public function __construct( string $path, string $delimiter = ',', string $enclosure = '"' ) {
 		$this->path      = $path;
@@ -103,6 +109,7 @@ final class CsvReader {
 	 * The column names.
 	 *
 	 * @return string[]|WP_Error
+	 * @since 1.0.0
 	 */
 	public function headers(): array|WP_Error {
 		$handle = $this->open();
@@ -127,6 +134,7 @@ final class CsvReader {
 	 * has and then report an import as incomplete for ever.
 	 *
 	 * @return int|WP_Error
+	 * @since 1.0.0
 	 */
 	public function count(): int|WP_Error {
 		$handle = $this->open();
@@ -163,6 +171,7 @@ final class CsvReader {
 	 * @param int $limit  How many to read.
 	 *
 	 * @return array{rows: array<int, array<string, string>>, malformed: array<int, int>, offset: int, count: int, has_more: bool}|WP_Error
+	 * @since 1.0.0
 	 */
 	public function batch( int $offset, int $limit ): array|WP_Error {
 		$handle = $this->open();
@@ -230,6 +239,7 @@ final class CsvReader {
 	 * @param string $path The file, or empty for all of them.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function forget( string $path = '' ): void {
 		if ( '' === $path ) {
@@ -246,6 +256,7 @@ final class CsvReader {
 	 * Open the file.
 	 *
 	 * @return resource|WP_Error
+	 * @since 1.0.0
 	 */
 	private function open() {
 		if ( ! is_readable( $this->path ) ) {
@@ -269,6 +280,7 @@ final class CsvReader {
 	 * @param resource $handle The open file.
 	 *
 	 * @return string[]|WP_Error
+	 * @since 1.0.0
 	 */
 	private function read_headers( $handle ): array|WP_Error {
 		if ( isset( self::$head[ $this->path ] ) ) {
@@ -319,6 +331,7 @@ final class CsvReader {
 	 * @param resource $handle The open file.
 	 *
 	 * @return array<int, string>|false
+	 * @since 1.0.0
 	 */
 	private function read_row( $handle ): array|false {
 		while ( true ) {
@@ -345,6 +358,7 @@ final class CsvReader {
 	 * @param resource $handle The open file.
 	 *
 	 * @return array<int, string>|false
+	 * @since 1.0.0
 	 */
 	private function peek( $handle ): array|false {
 		$at  = ftell( $handle );
@@ -362,6 +376,7 @@ final class CsvReader {
 	 * @param int      $offset The row wanted.
 	 *
 	 * @return int The row the handle is now at.
+	 * @since 1.0.0
 	 */
 	private function seek( $handle, int $offset ): int {
 		$known = self::$checkpoints[ $this->path ] ?? [];
@@ -396,6 +411,7 @@ final class CsvReader {
 	 * @param int $byte Where it starts.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function checkpoint( int $row, int $byte ): void {
 		self::$checkpoints[ $this->path ][ $row ] = $byte;

@@ -15,8 +15,6 @@ namespace SugarCommerce\Text\Display;
 use SugarCommerce\Text\Text;
 
 /**
- * Class Avatar
- *
  * Two kinds of picture drawn from a name, with no request to anybody.
  *
  * `svg()` is a placeholder for an `<img src>`: white letters on a gradient
@@ -441,6 +439,7 @@ final readonly class Avatar {
 	 * @param string $text Text.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function esc( string $text ): string {
 		return htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false );

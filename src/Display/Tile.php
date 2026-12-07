@@ -15,8 +15,6 @@ namespace SugarCommerce\Text\Display;
 use SugarCommerce\Text\Text;
 
 /**
- * Class Tile
- *
  * An icon or a monogram sits on a tile: a square of one colour with the
  * glyph or the letters in another. Every screen that draws one asks the
  * same two questions -- what is the tile, and what reads on it -- and the

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Display;
 
 /**
- * Class Color
- *
  * The one colour helper of the SugarCommerce packages. Fields, emails,
  * flyouts, pdf and the palette here each had their own copy -- six, with
  * two different rules for "is this colour light" -- and now ask this.
@@ -209,6 +207,7 @@ final readonly class Color {
 	 * @param array{0: int, 1: int, 2: int} $rgb The colour.
 	 *
 	 * @return float 0 for black, 1 for white.
+	 * @since 1.0.0
 	 */
 	private static function luminance( array $rgb ): float {
 		$channels = array();

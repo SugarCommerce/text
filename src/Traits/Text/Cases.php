@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Text;
 
 /**
- * Trait Cases
- *
  * humanize() for a machine key shown as a label; name_case(), title()
  * and sentence() for people's text; upper_first() and lower_first() for
  * a word put at or taken from the start of a sentence; camel() and

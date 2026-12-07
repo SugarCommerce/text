@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * Class Numbers
- *
  * For money, use `sugarcommerce/money` -- money is integer minor units and
  * needs its own rules. This is for counts and rates.
  *
@@ -176,6 +174,7 @@ final readonly class Numbers {
 	 * @param int    $max    Most decimal places.
 	 *
 	 * @return \NumberFormatter|null
+	 * @since 1.0.0
 	 */
 	private static function formatter( string $locale, int $style, int $min, int $max ): ?\NumberFormatter {
 		$tag = self::intl_locale( $locale );
@@ -245,6 +244,7 @@ final readonly class Numbers {
 	 * @param int       $decimals Decimal places it will be shown to.
 	 *
 	 * @return int|float
+	 * @since 1.0.0
 	 */
 	private static function unsigned_zero( int|float $value, int $decimals ): int|float {
 		return is_float( $value ) && 0.0 === round( $value, $decimals ) ? 0.0 : $value;
@@ -260,6 +260,7 @@ final readonly class Numbers {
 	 * @param float $value Value.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function whole( float $value ): string {
 		$rounded = round( $value );
@@ -301,6 +302,7 @@ final readonly class Numbers {
 	 * minus sign and a translated "New"; see {@see self::change_text()}.
 	 *
 	 * @since 1.0.0
+	 * @param float $current   This period's value.
 	 * @param float $previous  Previous value.
 	 * @param int   $precision Decimal places.
 	 * @param bool  $i18n      Write it in the site's number format, translated.
@@ -328,15 +330,33 @@ final readonly class Numbers {
 	/* ─── For a person, on a WordPress screen ───────────────────────── */
 
 	/**
-	 * What a figure did since the period before: up, down, neither, or it
-	 * was not there before.
+	 * A figure that went up since the period before.
 	 *
 	 * @since 1.0.0
 	 */
-	public const string TREND_UP    = 'up';
-	public const string TREND_DOWN  = 'down';
+	public const string TREND_UP = 'up';
+
+	/**
+	 * A figure that went down since the period before.
+	 *
+	 * @since 1.0.0
+	 */
+	public const string TREND_DOWN = 'down';
+
+	/**
+	 * A figure that is the same as in the period before.
+	 *
+	 * @since 1.0.0
+	 */
 	public const string TREND_LEVEL = 'level';
-	public const string TREND_NEW   = 'new';
+
+	/**
+	 * A figure that was not there in the period before: nought then,
+	 * something now.
+	 *
+	 * @since 1.0.0
+	 */
+	public const string TREND_NEW = 'new';
 
 	/**
 	 * Which way a figure went between two periods.

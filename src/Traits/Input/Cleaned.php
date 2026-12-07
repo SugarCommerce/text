@@ -15,8 +15,6 @@ namespace SugarCommerce\Text\Traits\Input;
 use SugarCommerce\Text\Text;
 
 /**
- * Trait Cleaned
- *
  * Control characters and display spoofing out, whitespace tidied, a
  * length kept to; and keys and digits, which are text with only some
  * characters allowed.

@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Models;
 
 /**
- * Class Pagination
- *
  * The result of a paged query. A view should be able to render a complete set
  * of controls from this object alone — the numbers to show, which link goes
  * where, whether to render anything at all — without recomputing any of it.

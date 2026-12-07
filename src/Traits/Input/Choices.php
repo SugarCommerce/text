@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Input;
 
 /**
- * Trait Choices
- *
  * The allow-list form of validation, for strings and for whole numbers.
  *
  * @since 1.0.0

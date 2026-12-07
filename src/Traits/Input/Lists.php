@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text\Traits\Input;
 
 /**
- * Trait Lists
- *
  * Entries split on commas, spaces and new lines, or one per line.
  *
  * @since 1.0.0
