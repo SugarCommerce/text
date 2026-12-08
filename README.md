@@ -406,7 +406,7 @@ Tile::monogram( 'Trance Essentials Vol 1', '#6d28d9', from_start: true );
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 
 ## License
 
