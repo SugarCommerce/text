@@ -524,7 +524,10 @@ final class SanitizeTest extends TestCase {
 
 	public function test_one_of_int_falls_back_to_the_first_permitted_value(): void {
 		$this->assertSame( 7, Input::one_of_int( 'x', array( 7, 30 ) ) );
-		$this->assertSame( 30, Input::one_of_int( 'x', array( 3 => 30, 0 => 7 ) ) );
+		$this->assertSame( 30, Input::one_of_int( 'x', array(
+			3 => 30,
+			0 => 7,
+		) ) );
 		$this->assertSame( 0, Input::one_of_int( 7, array() ) );
 		$this->assertSame( 0, Input::one_of_int( '0', array( 5, 0 ) ) );
 	}

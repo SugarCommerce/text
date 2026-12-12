@@ -65,7 +65,10 @@ final class SlugTest extends TestCase {
 	}
 
 	public function test_uniqueness_appends_a_counter(): void {
-		$taken = array( 'hello-world' => true, 'hello-world-2' => true );
+		$taken = array(
+			'hello-world' => true,
+			'hello-world-2' => true,
+		);
 
 		$this->assertSame(
 			'hello-world-3',

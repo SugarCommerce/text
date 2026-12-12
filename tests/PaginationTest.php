@@ -38,7 +38,10 @@ final class PaginationTest extends TestCase {
 	/* ─── slice (1.1.0) ──────────────────────────────────────────────── */
 
 	public function test_a_slice_is_the_asked_for_page_of_the_rows(): void {
-		$page = Pagination::slice( range( 1, 120 ), array( 'page' => '2', 'per' => '50' ), array( 25, 50 ) );
+		$page = Pagination::slice( range( 1, 120 ), array(
+			'page' => '2',
+			'per' => '50',
+		), array( 25, 50 ) );
 
 		$this->assertSame( range( 51, 100 ), $page->rows );
 		$this->assertSame( 120, $page->total );
@@ -71,7 +74,10 @@ final class PaginationTest extends TestCase {
 	}
 
 	public function test_keys_do_not_survive_a_slice(): void {
-		$this->assertSame( array( 'b' ), Pagination::slice( array( 5 => 'a', 9 => 'b' ), array( 'page' => 2 ), array( 1 ) )->rows );
+		$this->assertSame( array( 'b' ), Pagination::slice( array(
+			5 => 'a',
+			9 => 'b',
+		), array( 'page' => 2 ), array( 1 ) )->rows );
 	}
 
 	public function test_a_single_page_is_not_worth_controls(): void {
@@ -80,7 +86,10 @@ final class PaginationTest extends TestCase {
 	}
 
 	public function test_emptiness_is_about_the_total_not_the_page(): void {
-		$this->assertTrue( $this->page( array( 'total' => 0, 'pages' => 1 ) )->is_empty() );
+		$this->assertTrue( $this->page( array(
+			'total' => 0,
+			'pages' => 1,
+		) )->is_empty() );
 		$this->assertFalse( $this->page()->is_empty() );
 	}
 
@@ -99,7 +108,11 @@ final class PaginationTest extends TestCase {
 	}
 
 	public function test_the_row_range_is_zero_when_empty(): void {
-		$this->assertSame( 0, $this->page( array( 'total' => 0, 'pages' => 1, 'number' => 1 ) )->from() );
+		$this->assertSame( 0, $this->page( array(
+			'total' => 0,
+			'pages' => 1,
+			'number' => 1,
+		) )->from() );
 	}
 
 	public function test_previous_and_next_stop_at_the_ends(): void {
@@ -126,7 +139,10 @@ final class PaginationTest extends TestCase {
 	public function test_a_short_window_lists_every_page(): void {
 		$this->assertSame(
 			array( 1, 2, 3 ),
-			$this->page( array( 'pages' => 3, 'number' => 2 ) )->window(),
+			$this->page( array(
+				'pages' => 3,
+				'number' => 2,
+			) )->window(),
 		);
 	}
 
@@ -146,14 +162,25 @@ final class PaginationTest extends TestCase {
 
 	public function test_changing_anything_else_returns_to_the_first_page(): void {
 		// Page 7 of a new search is almost never what was meant.
-		$link = $this->page( array( 'query' => array( 'q' => 'thing', 'page' => 7 ) ) )->link( array( 'q' => 'other' ) );
+		$link = $this->page( array(
+			'query' => array(
+				'q' => 'thing',
+				'page' => 7,
+			),
+		) )->link( array( 'q' => 'other' ) );
 
 		$this->assertStringNotContainsString( 'page=', $link );
 		$this->assertStringContainsString( 'q=other', $link );
 	}
 
 	public function test_empty_parameters_are_dropped(): void {
-		$page = $this->page( array( 'query' => array( 'q' => '', 'state' => null, 'dir' => 'asc' ) ) );
+		$page = $this->page( array(
+			'query' => array(
+				'q' => '',
+				'state' => null,
+				'dir' => 'asc',
+			),
+		) );
 
 		$this->assertSame( '?dir=asc', $page->link( array() ) );
 	}
@@ -163,14 +190,20 @@ final class PaginationTest extends TestCase {
 	}
 
 	public function test_a_sort_link_flips_direction_on_the_current_column(): void {
-		$page = $this->page( array( 'sort' => 'name', 'direction' => 'desc' ) );
+		$page = $this->page( array(
+			'sort' => 'name',
+			'direction' => 'desc',
+		) );
 
 		$this->assertStringContainsString( 'dir=asc', $page->sort_link( 'name' ) );
 		$this->assertStringContainsString( 'sort=name', $page->sort_link( 'name' ) );
 	}
 
 	public function test_a_sort_link_starts_descending_on_another_column(): void {
-		$page = $this->page( array( 'sort' => 'name', 'direction' => 'asc' ) );
+		$page = $this->page( array(
+			'sort' => 'name',
+			'direction' => 'asc',
+		) );
 
 		$this->assertStringContainsString( 'dir=desc', $page->sort_link( 'created_at' ) );
 	}
@@ -193,7 +226,12 @@ final class PaginationTest extends TestCase {
 
 	public function test_meta_is_the_four_numbers_an_api_returns(): void {
 		$this->assertSame(
-			array( 'total' => 500, 'page' => 10, 'pages' => 20, 'per_page' => 25 ),
+			array(
+				'total' => 500,
+				'page' => 10,
+				'pages' => 20,
+				'per_page' => 25,
+			),
 			$this->page()->meta()
 		);
 	}
@@ -240,18 +278,55 @@ final class PaginationTest extends TestCase {
 			'no rows'               => array( array(), 0, 50 ),
 			'one page'              => array( array(), 50, 50 ),
 			'first of several'      => array( array( 'q' => 'alf' ), 120, 50 ),
-			'middle, page last'     => array( array( 'q' => 'alf', 'page' => '2', 'status' => '' ), 120, 50 ),
-			'middle, page first'    => array( array( 'page' => '2', 'q' => 'alf' ), 500, 100 ),
+			'middle, page last'     => array(
+				array(
+					'q' => 'alf',
+					'page' => '2',
+					'status' => '',
+				),
+				120,
+				50,
+			),
+			'middle, page first'    => array(
+				array(
+					'page' => '2',
+					'q' => 'alf',
+				),
+				500,
+				100,
+			),
 			'last'                  => array( array( 'page' => '3' ), 120, 50 ),
-			'past the end'          => array( array( 'page' => '99', 'sort' => 'name' ), 120, 50 ),
+			'past the end'          => array(
+				array(
+					'page' => '99',
+					'sort' => 'name',
+				),
+				120,
+				50,
+			),
 			'below the start'       => array( array( 'page' => '-4' ), 120, 50 ),
 			'zero'                  => array( array( 'page' => '0' ), 120, 50 ),
 			'not a number'          => array( array( 'page' => 'abc' ), 120, 50 ),
 			'leading digits'        => array( array( 'page' => '2abc' ), 120, 50 ),
 			'decimal'               => array( array( 'page' => '2.9' ), 500, 50 ),
 			'an array'              => array( array( 'page' => array( '3' ) ), 500, 50 ),
-			'empty and nested'      => array( array( 'q' => '', 'tags' => array( 'a', 'b' ), 'page' => '2' ), 500, 50 ),
-			'encoded values'        => array( array( 'q' => 'a b&c=d', 'page' => '2' ), 500, 50 ),
+			'empty and nested'      => array(
+				array(
+					'q' => '',
+					'tags' => array( 'a', 'b' ),
+					'page' => '2',
+				),
+				500,
+				50,
+			),
+			'encoded values'        => array(
+				array(
+					'q' => 'a b&c=d',
+					'page' => '2',
+				),
+				500,
+				50,
+			),
 			'an int already'        => array( array( 'page' => 4 ), 500, 50 ),
 			'more than an int'      => array( array( 'page' => '99999999999999999999999' ), 500, 50 ),
 			'exponent'              => array( array( 'page' => '1e999' ), 500, 50 ),
@@ -279,7 +354,10 @@ final class PaginationTest extends TestCase {
 	}
 
 	public function test_of_clamps_and_links_a_middle_page(): void {
-		$page = Pagination::of( 120, array( 'q' => 'x', 'page' => '2' ), 50 );
+		$page = Pagination::of( 120, array(
+			'q' => 'x',
+			'page' => '2',
+		), 50 );
 
 		$this->assertSame( 2, $page->number );
 		$this->assertSame( 3, $page->pages );
@@ -304,7 +382,10 @@ final class PaginationTest extends TestCase {
 	}
 
 	public function test_of_reads_another_parameter_when_told(): void {
-		$page = Pagination::of( 300, array( 'p' => '2', 'page' => '9' ), 100, 'p' );
+		$page = Pagination::of( 300, array(
+			'p' => '2',
+			'page' => '9',
+		), 100, 'p' );
 
 		$this->assertSame( 2, $page->number );
 		$this->assertSame( '?p=3&page=9', $page->next_link() );

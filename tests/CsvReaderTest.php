@@ -283,7 +283,10 @@ final class CsvReaderTest extends TestCase {
 	public function test_a_long_row_loses_what_has_nowhere_to_go(): void {
 		$batch = ( new Reader( $this->csv( "sku,name\nA,Widget,extra\n" ) ) )->batch( 0, 1 );
 
-		$this->assertSame( [ 'sku' => 'A', 'name' => 'Widget' ], $batch['rows'][0] );
+		$this->assertSame( [
+			'sku' => 'A',
+			'name' => 'Widget',
+		], $batch['rows'][0] );
 	}
 
 	/**
@@ -306,5 +309,4 @@ final class CsvReaderTest extends TestCase {
 		$this->assertInstanceOf( WP_Error::class, $reader->count() );
 		$this->assertInstanceOf( WP_Error::class, $reader->batch( 0, 10 ) );
 	}
-
 }

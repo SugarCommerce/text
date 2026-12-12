@@ -49,7 +49,10 @@ final class SparklineTest extends TestCase {
 		);
 
 		// Keys are ignored; what is not a number is nought.
-		$this->assertSame( Sparkline::points( array( 0, 4 ) ), Sparkline::points( array( 'a' => 'x', 'b' => 4 ) ) );
+		$this->assertSame( Sparkline::points( array( 0, 4 ) ), Sparkline::points( array(
+			'a' => 'x',
+			'b' => 4,
+		) ) );
 		$this->assertSame( array(), Sparkline::points( array() ) );
 	}
 

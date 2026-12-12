@@ -256,4 +256,16 @@ final class InputTest extends TestCase {
 		$this->assertSame( '', Input::plain( array( 'x' ) ) );
 		$this->assertSame( 'a < b', Input::plain( 'a < b' ) );
 	}
+
+	/**
+	 * A key list is cleaned keys, joined, and never a key cut in half.
+	 *
+	 * @return void
+	 */
+	public function test_key_list(): void {
+		$this->assertSame( 'internal,hybrid', Input::key_list( array( 'internal', 'Hybrid', '', 'internal' ) ) );
+		$this->assertSame( 'usb,nfc', Input::key_list( 'usb, nfc' ) );
+		$this->assertSame( 'internal', Input::key_list( 'internal,hybrid', 12 ), 'hybrid would not fit whole.' );
+		$this->assertSame( '', Input::key_list( null ) );
+	}
 }

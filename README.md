@@ -184,6 +184,7 @@ Input::hex( $token, 64 );                       // a sha256, lower-cased, or ''
 Input::base64url( $key, 1400 );                 // URL-safe base64 as it was, or '' -- never trimmed to fit
 Input::json( $payload );                        // JSON kept byte for byte, or ''
 Input::list( "a, b\nc" );                       // ['a', 'b', 'c'], duplicates gone
+Input::key_list( [ 'internal', 'Hybrid' ], 100 ); // 'internal,hybrid', no key cut in half
 Input::lines( $textarea );                      // one entry per line, commas kept
 Input::number_list( $peaks, 0.0, 1.0, 4000, 2 );// clamped floats, or null
 ```

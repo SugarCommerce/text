@@ -99,4 +99,35 @@ trait Lists {
 
 		return $lines;
 	}
+
+	/**
+	 * Machine keys kept as one comma-separated column -- `internal,hybrid`
+	 * -- read from a list or from the column as it is kept.
+	 *
+	 * Each entry goes through key(); empties and duplicates go, the order
+	 * is kept. With a length, keys are kept while the whole fits: a key
+	 * that would not fit is dropped whole, never cut to a different word.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $value      A list, or a comma-separated string.
+	 * @param int   $max_length The column's length, 0 for no limit.
+	 *
+	 * @return string
+	 */
+	public static function key_list( mixed $value, int $max_length = 0 ): string {
+		$kept = '';
+
+		foreach ( array_unique( array_filter( array_map( array( self::class, 'key' ), self::list( $value ) ) ) ) as $key ) {
+			$next = '' === $kept ? $key : $kept . ',' . $key;
+
+			if ( $max_length > 0 && strlen( $next ) > $max_length ) {
+				break;
+			}
+
+			$kept = $next;
+		}
+
+		return $kept;
+	}
 }

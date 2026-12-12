@@ -103,8 +103,14 @@ final class TileTest extends TestCase {
 
 		$this->assertSame( $grey, Tile::pair( array( 'tint' => '#ffdde1' ) ) );
 		$this->assertSame( $grey, Tile::pair( array( 'shade' => '#a6283d' ) ) );
-		$this->assertSame( $grey, Tile::pair( array( 'tint' => '#ffdde1', 'shade' => '' ) ) );
-		$this->assertSame( $grey, Tile::pair( array( 'tint' => array( '#ffdde1' ), 'shade' => '#a6283d' ) ) );
+		$this->assertSame( $grey, Tile::pair( array(
+			'tint' => '#ffdde1',
+			'shade' => '',
+		) ) );
+		$this->assertSame( $grey, Tile::pair( array(
+			'tint' => array( '#ffdde1' ),
+			'shade' => '#a6283d',
+		) ) );
 		$this->assertSame( $grey, Tile::pair( array() ) );
 	}
 

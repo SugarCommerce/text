@@ -897,8 +897,16 @@ final class FormatTest extends TestCase {
 
 		$this->assertSame(
 			array(
-				2 => array( 'Email' => 'a@example.com', 'Name' => 'Smith, Jo', 'Total' => '5' ),
-				4 => array( 'Email' => 'b@example.com', 'Name' => 'Say "hi"', 'Total' => '' ),
+				2 => array(
+					'Email' => 'a@example.com',
+					'Name' => 'Smith, Jo',
+					'Total' => '5',
+				),
+				4 => array(
+					'Email' => 'b@example.com',
+					'Name' => 'Say "hi"',
+					'Total' => '',
+				),
 			),
 			$rows
 		);
@@ -921,13 +929,27 @@ final class FormatTest extends TestCase {
 		$path = $this->csv_file( Csv::build( array( 'email', 'note' ), $rows ) );
 
 		$this->assertSame(
-			array( array( 'email' => 'a@example.com', 'note' => "'=SUM(A1)" ), array( 'email' => 'b@example.com', 'note' => 'Café' ) ),
+			array(
+				array(
+					'email' => 'a@example.com',
+					'note' => "'=SUM(A1)",
+				),
+				array(
+					'email' => 'b@example.com',
+					'note' => 'Café',
+				),
+			),
 			array_values( iterator_to_array( Csv::read( $path ) ) )
 		);
 	}
 
 	public function test_read_takes_another_separator_and_an_empty_file(): void {
-		$this->assertSame( array( array( 'a' => '1', 'b' => '2' ) ), array_values( iterator_to_array( Csv::read( $this->csv_file( "a;b\n1;2\n" ), separator: ';' ) ) ) );
+		$this->assertSame( array(
+			array(
+				'a' => '1',
+				'b' => '2',
+			),
+		), array_values( iterator_to_array( Csv::read( $this->csv_file( "a;b\n1;2\n" ), separator: ';' ) ) ) );
 		$this->assertSame( array(), iterator_to_array( Csv::read( $this->csv_file( '' ) ) ) );
 	}
 

@@ -80,7 +80,10 @@ final class SearchTest extends TestCase {
 	}
 
 	public function test_an_empty_search_is_everything(): void {
-		$rows = array( 'a' => array( 'name' => 'a.wav' ), 'b' => array( 'name' => 'b.zip' ) );
+		$rows = array(
+			'a' => array( 'name' => 'a.wav' ),
+			'b' => array( 'name' => 'b.zip' ),
+		);
 
 		$this->assertSame( array_values( $rows ), Search::filter( $rows, '' ) );
 		$this->assertSame( array_values( $rows ), Search::filter( $rows, ' - ' ) );
