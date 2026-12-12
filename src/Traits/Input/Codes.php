@@ -72,6 +72,29 @@ trait Codes {
 	}
 
 	/**
+	 * Base64url text, as it was, or ''.
+	 *
+	 * Bytes kept as text -- a key, a credential, a token -- in the URL-safe
+	 * alphabet, unpadded. Nothing is taken out to make it fit: one character
+	 * dropped is different bytes, so text with anything else in it is not
+	 * this at all, and neither is text too long for where it goes.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $value      The value.
+	 * @param int   $max_length Most characters it may be. 0 for no limit.
+	 *
+	 * @return string
+	 */
+	public static function base64url( mixed $value, int $max_length = 0 ): string {
+		if ( ! is_string( $value ) || 1 !== preg_match( '/^[A-Za-z0-9_-]*$/D', $value ) ) {
+			return '';
+		}
+
+		return $max_length > 0 && strlen( $value ) > $max_length ? '' : $value;
+	}
+
+	/**
 	 * A code somebody pasted -- an order number, a transaction or tracking
 	 * id, a licence key -- or ''.
 	 *

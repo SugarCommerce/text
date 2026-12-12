@@ -161,6 +161,18 @@ final class InputTest extends TestCase {
 		$this->assertSame( '', Input::hex( 12, 2 ) );
 	}
 
+	public function test_base64url_is_kept_whole_or_not_at_all(): void {
+		$this->assertSame( 'AbC-_09', Input::base64url( 'AbC-_09' ) );
+		$this->assertSame( '', Input::base64url( '' ) );
+		$this->assertSame( '', Input::base64url( 'AbC+/09' ), 'Standard base64 is not this.' );
+		$this->assertSame( '', Input::base64url( 'AbC=' ), 'Padding is not this.' );
+		$this->assertSame( '', Input::base64url( "AbC\n" ), 'A trailing new line is not this.' );
+		$this->assertSame( '', Input::base64url( 'Ab C' ) );
+		$this->assertSame( '', Input::base64url( [ 'AbC' ] ) );
+		$this->assertSame( 'AbCd', Input::base64url( 'AbCd', 4 ) );
+		$this->assertSame( '', Input::base64url( 'AbCde', 4 ), 'Too long is not cut: cut is different bytes.' );
+	}
+
 	/**
 	 * Every kind of thing that changes how text shows without being seen.
 	 *

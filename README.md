@@ -181,6 +181,7 @@ Input::origin( 'https://Shop.example.com/x' );  // "https://shop.example.com"
 Input::pasted_code( '“Order ID: 9AB 12”', 64, array( 'Order ID' ) ); // "9AB12"
 Input::prefixed_id( $stripe_price, 'price' );   // "price_1A2b", or ''
 Input::hex( $token, 64 );                       // a sha256, lower-cased, or ''
+Input::base64url( $key, 1400 );                 // URL-safe base64 as it was, or '' -- never trimmed to fit
 Input::json( $payload );                        // JSON kept byte for byte, or ''
 Input::list( "a, b\nc" );                       // ['a', 'b', 'c'], duplicates gone
 Input::lines( $textarea );                      // one entry per line, commas kept
