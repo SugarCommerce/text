@@ -130,4 +130,20 @@ trait Lists {
 
 		return $kept;
 	}
+
+	/**
+	 * Ids from a list -- `3,7` or `array( 3, '7' )` -- as whole numbers
+	 * above zero, each once, in the order given.
+	 *
+	 *     Input::id_list( array( '3', 0, 3, -1, 7 ) ); // array( 3, 7 )
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param mixed $value A string, or an array of scalars.
+	 *
+	 * @return list<int>
+	 */
+	public static function id_list( mixed $value ): array {
+		return array_values( array_unique( array_filter( array_map( 'intval', self::list( $value ) ), static fn( int $id ): bool => $id > 0 ) ) );
+	}
 }

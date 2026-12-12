@@ -258,6 +258,17 @@ final class InputTest extends TestCase {
 	}
 
 	/**
+	 * An id list is whole numbers above zero, each once, in order.
+	 *
+	 * @return void
+	 */
+	public function test_id_list(): void {
+		$this->assertSame( array( 3, 7 ), Input::id_list( array( '3', 0, 3, -1, 'x', 7, '7' ) ) );
+		$this->assertSame( array( 3, 7 ), Input::id_list( '3, 7, 3' ) );
+		$this->assertSame( array(), Input::id_list( null ) );
+	}
+
+	/**
 	 * A key list is cleaned keys, joined, and never a key cut in half.
 	 *
 	 * @return void
