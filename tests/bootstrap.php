@@ -21,6 +21,37 @@ if ( ! function_exists( '__' ) ) {
 	}
 }
 
+if ( ! function_exists( '_n' ) ) {
+	/**
+	 * Plural translation stub: English's rule, one is singular.
+	 *
+	 * @param string $single Singular.
+	 * @param string $plural Plural.
+	 * @param int    $number The count.
+	 * @param string $domain Text domain.
+	 *
+	 * @return string
+	 */
+	function _n( string $single, string $plural, int $number, string $domain = 'default' ): string {
+		return 1 === $number ? $single : $plural;
+	}
+}
+
+if ( ! function_exists( '_x' ) ) {
+	/**
+	 * Translation-with-context stub.
+	 *
+	 * @param string $text    Text.
+	 * @param string $context Context.
+	 * @param string $domain  Text domain.
+	 *
+	 * @return string
+	 */
+	function _x( string $text, string $context, string $domain = 'default' ): string {
+		return $text;
+	}
+}
+
 if ( ! function_exists( 'number_format_i18n' ) ) {
 	/**
 	 * Core's number formatter.

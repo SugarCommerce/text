@@ -13,11 +13,13 @@ declare( strict_types=1 );
 namespace SugarCommerce\Text;
 
 /**
- * A length of time, in three registers.
+ * A length of time, in four registers.
  *
  * `clock()` for media, where alignment matters and the reader is
  * scrubbing. `compact()` for tables. `words()` for prose, where "about
- * two hours" is more useful than "2h 3m".
+ * two hours" is more useful than "2h 3m". `phrase()` for a sentence that
+ * has to be exact -- "the link works for 3 days and 4 hours" -- in the
+ * site's language.
  *
  * @since 1.0.0
  */
@@ -122,6 +124,89 @@ final readonly class Duration {
 			$seconds < 86400  => 'about ' . (int) round( $seconds / 3600 ) . ' hours',
 			$seconds < 172800 => 'about a day',
 			default           => 'about ' . (int) round( $seconds / 86400 ) . ' days',
+		};
+	}
+
+	/**
+	 * An exact phrase, translated: `3 days and 4 hours`, `1 minute`.
+	 *
+	 * The units are days, hours, minutes and seconds, the largest first,
+	 * as compact() picks them: a unit with nothing in it is left out, so
+	 * three days and five minutes is `3 days and 5 minutes`. What is past
+	 * the last unit shown is dropped, not rounded -- a limit of `3 days and
+	 * 4 hours` is never said as longer than it is.
+	 *
+	 * Every unit goes through `_n()` and the joins through `__()` and
+	 * `_x()`, in the `sugarcommerce` domain, so the phrase reads right in
+	 * the site's language. Use words() where an approximate answer is
+	 * better; it is English only.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param int $seconds Duration in seconds. The sign is ignored.
+	 * @param int $parts   How many units to say at most; below 1 is 1.
+	 *
+	 * @return string `0 seconds` for zero.
+	 */
+	public static function phrase( int $seconds, int $parts = 2 ): string {
+		// abs() of PHP_INT_MIN is a float; one second less is the same phrase.
+		$seconds = PHP_INT_MIN === $seconds ? PHP_INT_MAX : abs( $seconds );
+		$parts   = max( 1, $parts );
+		$out     = array();
+
+		foreach ( array( 86400, 3600, 60, 1 ) as $length ) {
+			if ( count( $out ) >= $parts ) {
+				break;
+			}
+
+			$count    = intdiv( $seconds, $length );
+			$seconds %= $length;
+
+			if ( $count > 0 ) {
+				$out[] = self::unit( $count, $length );
+			}
+		}
+
+		if ( array() === $out ) {
+			return self::unit( 0, 1 );
+		}
+
+		$last = array_pop( $out );
+
+		if ( array() === $out ) {
+			return $last;
+		}
+
+		return sprintf(
+			/* translators: 1: the first lengths of time, e.g. "3 days" or "3 days, 4 hours", 2: the last, e.g. "5 minutes". */
+			__( '%1$s and %2$s', 'sugarcommerce' ),
+			implode( _x( ', ', 'between lengths of time in a list', 'sugarcommerce' ), $out ),
+			$last
+		);
+	}
+
+	/**
+	 * One unit of a phrase, counted: `1 day`, `4 hours`.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param int $count  How many.
+	 * @param int $length The unit's length in seconds: 86400, 3600, 60 or 1.
+	 *
+	 * @return string
+	 */
+	private static function unit( int $count, int $length ): string {
+		$number = number_format_i18n( $count );
+
+		return match ( $length ) {
+			/* translators: %s: a number of days. */
+			86400   => sprintf( _n( '%s day', '%s days', $count, 'sugarcommerce' ), $number ),
+			/* translators: %s: a number of hours. */
+			3600    => sprintf( _n( '%s hour', '%s hours', $count, 'sugarcommerce' ), $number ),
+			/* translators: %s: a number of minutes. */
+			60      => sprintf( _n( '%s minute', '%s minutes', $count, 'sugarcommerce' ), $number ),
+			/* translators: %s: a number of seconds. */
+			default => sprintf( _n( '%s second', '%s seconds', $count, 'sugarcommerce' ), $number ),
 		};
 	}
 

@@ -16,6 +16,8 @@ why they get rewritten per screen and drift apart. This is one copy of each.
 - Join a list into "red, green and blue", pluralise against a count, write 1st, 2nd, 3rd
 - Write counts, percentages and changes the way the site -- or the customer's language -- writes numbers
 - Format bytes and durations, and parse `512M` and `2h 5m` back
+- Say a length of time exactly and translated: "3 days and 4 hours"
+- Take a first name safe to show strangers from a full name -- never any of the surname
 - Give an incoming value its shape: a capped line of text with nothing invisible in it, a clamped number, a strict switch, one of an allowed set, a URL, a pasted order number
 - Find "licence" in "License Agreement.pdf": every word typed, any order, one typo forgiven, accents ignored
 - Page a list and draw its controls, write CSV a spreadsheet will not run as formulas, and read a big one in batches
@@ -143,7 +145,9 @@ Bytes::parse( '512M' );                    // 536870912, null for nonsense or to
 
 Duration::clock( 4530 );                   // "1:15:30"
 Duration::compact( 7500 );                 // "2h 5m"
-Duration::words( 7500 );                   // "about 2 hours"
+Duration::words( 7500 );                   // "about 2 hours", English only
+Duration::phrase( 273600 );                // "3 days and 4 hours", translated
+Duration::phrase( 273907, parts: 3 );      // "3 days, 4 hours and 5 minutes"
 Duration::parse( '2h 5m' );                // 7500
 
 FileType::label( 'Mix.WAV' );              // "WAV audio"
@@ -152,6 +156,27 @@ FileType::mime( 'cover.png' );             // "image/png"
 FileType::inline( 'stem.aiff' );           // "" -- not every browser plays it
 FileType::pretty( 'https://example.com/' );// "example.com"
 ```
+
+`phrase()` is exact to the units it shows: the rest is dropped, never rounded up, and a unit with nothing in it is left
+out. Every unit and join goes through `_n()`, `__()` or `_x()` in the `sugarcommerce` domain.
+
+## First names
+
+```php
+use SugarCommerce\Text\Names;
+
+Names::first( 'Sarah Jane Smith' );          // "Sarah"
+Names::first( 'Smith, Sarah' );              // "Sarah"
+Names::first( 'Dr Sarah Smith' );            // "Sarah"
+Names::first( 'Mr Smith' );                  // ""
+Names::first( 'J. Smith' );                  // "" -- an initial, and the next word could be the surname
+Names::first( 'sarah.smith@example.com' );   // ""
+```
+
+For a recent-sale notice, a testimonial, a public order feed: the given name or nothing. When it cannot tell the given
+name from the surname -- a title then one word, an initial, a name that starts with a particle like "de la" -- it gives
+nothing rather than guess. A single word is taken as the given name. Names written family name first without a comma
+(Chinese, Japanese, Korean, Hungarian) cannot be told apart; ask for a first name where that matters.
 
 ## Input
 
@@ -379,7 +404,7 @@ Tile::monogram( 'Trance Essentials Vol 1', '#6d28d9', from_start: true );
 ## Layout
 
 * `src/`: one class a job, all static (`Text`, `Strings`, `Numbers`, `Bytes`,
-  `Duration`, `FileType`, `Input`, `Search`, `Csv`, `CsvReader`, `Slug`, `Booleans`); `Text` and
+  `Duration`, `FileType`, `Input`, `Names`, `Search`, `Csv`, `CsvReader`, `Slug`, `Booleans`); `Text` and
   `Input` keep one trait per job in `src/Traits/<Class>/`.
 * `src/Display/`: pictures drawn from data, `Avatar`, `Color`, `Palette`,
   `Sparkline` and `Tile`.
