@@ -16,7 +16,7 @@ namespace SugarCommerce\Text\Traits\Text;
  * humanize() for a machine key shown as a label; name_case(), title()
  * and sentence() for people's text; upper_first() and lower_first() for
  * a word put at or taken from the start of a sentence; camel() and
- * snake() for code.
+ * snake() for code; latin() for a place that takes plain letters only.
  *
  * @since 1.0.0
  */
@@ -194,5 +194,53 @@ trait Cases {
 		$text = (string) preg_replace( '/_+/', '_', $text );
 
 		return strtolower( trim( $text, '_' ) );
+	}
+
+	/**
+	 * Text in plain Latin letters: `Élan` → `Elan`, `Привет` → `Privet`.
+	 *
+	 * For a place that takes nothing else -- a slug, a file name, the name
+	 * on a card statement. Accents come off, and other scripts are
+	 * romanised where PHP has intl. What has no letters to become (an
+	 * emoji) is left for the caller's own pattern to take out.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $text The text.
+	 *
+	 * @return string
+	 */
+	public static function latin( string $text ): string {
+		static $transliterator = null;
+
+		if ( null === $transliterator ) {
+			$transliterator = class_exists( \Transliterator::class )
+				? ( \Transliterator::create( 'Any-Latin; Latin-ASCII' ) ?? false )
+				: false;
+		}
+
+		if ( false !== $transliterator ) {
+			$result = $transliterator->transliterate( $text );
+
+			if ( false !== $result ) {
+				return $result;
+			}
+		}
+
+		// Then core's table. It is several hundred characters, kept current,
+		// and better than iconv at what it covers -- but it covers Latin
+		// accents only, which is why it comes second: it would turn a
+		// Japanese title into nothing at all, where the transliterator above
+		// romanises it.
+		if ( function_exists( 'remove_accents' ) ) {
+			return remove_accents( $text );
+		}
+
+		// And iconv last. It notices on a character it cannot map, and there
+		// is nothing to do about that but take the original.
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- the notice is the expected outcome.
+		$result = @iconv( 'UTF-8', 'ASCII//TRANSLIT//IGNORE', $text );
+
+		return false === $result ? $text : (string) preg_replace( '/[?]+/', '', $result );
 	}
 }

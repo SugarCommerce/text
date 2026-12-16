@@ -46,7 +46,7 @@ final readonly class Slug {
 	public static function make( string $text, string $separator = '-', int $max_length = 96 ): string {
 		$text = trim( $text );
 
-		$text = self::transliterate( $text );
+		$text = Text::latin( $text );
 		$text = strtolower( $text );
 
 		// Apostrophes join words rather than separating them: "dave's"
@@ -176,48 +176,5 @@ final readonly class Slug {
 		}
 
 		return in_array( $value, array_map( strtolower( ... ), $reserved ), true ) ? '' : $value;
-	}
-
-	/**
-	 * Best-effort conversion to Latin script.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $text Source text.
-	 *
-	 * @return string
-	 */
-	private static function transliterate( string $text ): string {
-		static $transliterator = null;
-
-		if ( null === $transliterator ) {
-			$transliterator = class_exists( \Transliterator::class )
-				? ( \Transliterator::create( 'Any-Latin; Latin-ASCII' ) ?? false )
-				: false;
-		}
-
-		if ( false !== $transliterator ) {
-			$result = $transliterator->transliterate( $text );
-
-			if ( false !== $result ) {
-				return $result;
-			}
-		}
-
-		// Then core's table. It is several hundred characters, kept current,
-		// and better than iconv at what it covers -- but it covers Latin
-		// accents only, which is why it comes second: it would turn a
-		// Japanese title into nothing at all, where the transliterator above
-		// romanises it.
-		if ( function_exists( 'remove_accents' ) ) {
-			return remove_accents( $text );
-		}
-
-		// And iconv last. It notices on a character it cannot map, and there
-		// is nothing to do about that but take the original.
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- the notice is the expected outcome.
-		$result = @iconv( 'UTF-8', 'ASCII//TRANSLIT//IGNORE', $text );
-
-		return false === $result ? $text : (string) preg_replace( '/[?]+/', '', $result );
 	}
 }

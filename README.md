@@ -83,6 +83,7 @@ Text::upper_first( 'élan VITAL' ); // "Élan VITAL" -- ucfirst() for any script
 Text::lower_first( 'Checked' );    // "checked" -- for a phrase put after other words
 Text::camel( 'order_total' );      // "orderTotal"
 Text::snake( 'HTMLParser' );       // "html_parser"
+Text::latin( 'Élan Привет' );      // "Elan Privet" -- plain letters, for a slug or a card statement
 ```
 
 ## Masking

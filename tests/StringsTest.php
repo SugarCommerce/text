@@ -361,6 +361,19 @@ final class StringsTest extends TestCase {
 		$this->assertSame( 'checked an hour ago', Text::lower_first( 'Checked an hour ago' ) );
 		$this->assertSame( '', Text::lower_first( '' ) );
 	}
+
+	/**
+	 * Plain letters, for a place that takes nothing else.
+	 */
+	public function test_latin_letters(): void {
+		$this->assertSame( 'Elan Vital', Text::latin( 'Élan Vital' ) );
+		$this->assertSame( 'plain', Text::latin( 'plain' ) );
+		$this->assertSame( '', Text::latin( '' ) );
+
+		if ( class_exists( \Transliterator::class ) ) {
+			$this->assertSame( 'Privet', Text::latin( 'Привет' ) );
+		}
+	}
 }
 
 /**
