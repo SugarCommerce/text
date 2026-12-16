@@ -78,8 +78,9 @@ trait Words {
 	 *
 	 * For a name shown to strangers -- a review, an answer -- where the
 	 * full name says more than it needs to. A single name is kept as it
-	 * is; with no name, the part of the email address before the @. Each
-	 * part is at most `$max` characters.
+	 * is; with no name, the part of the email address before the @, and
+	 * the same of an address given as the name. Each part is at most
+	 * `$max` characters.
 	 *
 	 * @since 1.0.0
 	 *
@@ -101,7 +102,15 @@ trait Words {
 			return false !== $local ? mb_substr( $local, 0, $max ) : '';
 		}
 
-		$first = mb_substr( (string) $parts[0], 0, $max );
+		$first = (string) $parts[0];
+
+		// Somebody typed their address where the name goes, or an import put it
+		// there: it is not for strangers to read.
+		if ( 1 === preg_match( '/^([^@]+)@[^@]+\.[^@]+$/', $first, $address ) ) {
+			$first = $address[1];
+		}
+
+		$first = mb_substr( $first, 0, $max );
 
 		if ( count( $parts ) < 2 || 1 !== preg_match( '/[\p{L}\p{N}]/u', (string) end( $parts ), $initial ) ) {
 			return $first;

@@ -967,5 +967,10 @@ final class FormatTest extends TestCase {
 		$this->assertSame( '', Text::short_name( '', 'not-an-address' ) );
 		$this->assertSame( 'Jo', Text::short_name( 'Jo (!!)' ) );
 		$this->assertSame( 'Abc D.', Text::short_name( 'Abcdef Doe', '', 3 ) );
+
+		// An address given as the name is not a name to put on a public page.
+		$this->assertSame( 'sam', Text::short_name( 'sam@example.com' ) );
+		$this->assertSame( 'sam T.', Text::short_name( 'sam@example.com Taylor' ) );
+		$this->assertSame( '@sam', Text::short_name( '@sam' ) );
 	}
 }
