@@ -1,7 +1,7 @@
 {
   "name": "sugarcommerce/text",
   "description": "Text helpers for WordPress: truncation, plurals, numbers and safe CSV.",
-  "homepage": "https://github.com/sugarcommerce/text/",
+  "homepage": "https://github.com/SugarCommerce/text",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "authors": [
@@ -63,7 +63,7 @@
     "format:check": "phpcs --standard=phpcs-format.xml.dist"
   },
   "support": {
-    "issues": "https://github.com/sugarcommerce/text/issues",
-    "source": "https://github.com/sugarcommerce/text"
+    "issues": "https://github.com/SugarCommerce/text/issues",
+    "source": "https://github.com/SugarCommerce/text"
   }
 }
