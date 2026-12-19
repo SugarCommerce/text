@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/text",
-  "description": "Text for people to read and input made safe to keep: truncation, case, lists and plurals, numbers and percentages, bytes and durations, forgiving search, pagination, and CSV a spreadsheet will not run.",
+  "description": "Text helpers for WordPress: truncation, plurals, numbers and safe CSV.",
   "homepage": "https://github.com/sugarcommerce/text/",
   "type": "library",
   "license": "GPL-2.0-or-later",
