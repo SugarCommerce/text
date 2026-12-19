@@ -16,7 +16,7 @@ use WP_Error;
 
 /**
  * Reading a CSV file a batch at a time. Beside {@see Csv}, which writes one
- * (and reads a small one whole); sugarcommerce/importers reads its uploads
+ * (and reads a small one whole); sugarcommerce/imports reads its uploads
  * with this.
  *
  * An import runs in batches because a browser will not wait for fifty
