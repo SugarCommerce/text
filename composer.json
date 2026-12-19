@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/text",
-  "description": "Text helpers for WordPress: truncation, plurals, numbers and safe CSV.",
+  "description": "Text helpers for WordPress: truncation, plurals, numbers and sizes.",
   "homepage": "https://github.com/SugarCommerce/text",
   "type": "library",
   "license": "GPL-2.0-or-later",
@@ -15,11 +15,9 @@
     "text",
     "formatting",
     "humanize",
-    "sanitize",
-    "input",
-    "csv",
-    "pagination",
-    "search"
+    "plurals",
+    "numbers",
+    "slugs"
   ],
   "require": {
     "php": ">=8.3"
@@ -31,7 +29,7 @@
     "wp-coding-standards/wpcs": "^3.4"
   },
   "suggest": {
-    "ext-intl": "For numbers, percentages and sizes written in a language other than English, and accent-blind search."
+    "ext-intl": "For numbers, percentages and sizes written in a language other than English, and slugs from other alphabets."
   },
   "autoload": {
     "psr-4": {

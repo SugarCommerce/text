@@ -27,7 +27,7 @@ final readonly class Booleans {
 	/**
 	 * The words for yes, read with the case and the space round them gone.
 	 *
-	 * The same list sugarcommerce/support's Cast reads an imported Yes/No
+	 * The same list sugarcommerce/sanitize's Cast reads an imported Yes/No
 	 * column with, so a yes means one thing everywhere.
 	 *
 	 * @since 1.0.0
@@ -117,8 +117,8 @@ final readonly class Booleans {
 	 * every other non-empty string a yes had the same flaw one step along:
 	 * a stored value nobody meant as yes switched the setting on.
 	 *
-	 * The one reading of a yes for the SugarCommerce packages: Input::bool(),
-	 * fields' Value::is_on() and support's Cast::bool() give the same answer.
+	 * The one reading of a yes for the SugarCommerce packages: sanitize's
+	 * Input::bool() and Cast::bool(), and fields' Value::is_on(), read it here.
 	 *
 	 * @since 1.0.0
 	 *

@@ -25,7 +25,7 @@ namespace SugarCommerce\Text;
  * Emptiness is `'' === $value`.
  *
  * Text for display -- truncating, case, initials -- is {@see Text}; values
- * arriving from a request are {@see Input}.
+ * arriving from a request are sugarcommerce/sanitize's Input.
  *
  * @since 1.0.0
  */
@@ -295,7 +295,7 @@ final readonly class Strings {
 	 * separator does not split at all.
 	 *
 	 * For a list somebody typed, where commas, spaces and new lines all
-	 * separate and duplicates go, see {@see Input::list()}.
+	 * separate and duplicates go, see sugarcommerce/sanitize's Input::list().
 	 *
 	 * @since 1.0.0
 	 *

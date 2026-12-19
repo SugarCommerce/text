@@ -12,8 +12,6 @@ namespace SugarCommerce\Text\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use SugarCommerce\Text\Input;
-use SugarCommerce\Text\Models\Pagination;
 use SugarCommerce\Text\Strings;
 use SugarCommerce\Text\Text;
 
@@ -171,15 +169,10 @@ final class MergedTest extends TestCase {
 		$this->assertSame( '•••', Text::mask( 'abc', 0, '•' ) );
 	}
 
-	/* ─── Splitting: the plain one, and the one for a form field ────── */
+	/* ─── Splitting ───────────────────────────────────────────────────── */
 
-	public function test_split_keeps_positions_and_list_does_not(): void {
+	public function test_split_keeps_positions(): void {
 		$this->assertSame( array( 'a', '', 'b', 'a' ), Strings::split( 'a, ,b,a' ) );
-		$this->assertSame( array( 'a', 'b' ), Input::list( 'a, ,b,a' ) );
-	}
-
-	public function test_lines_are_trimmed_and_blank_ones_dropped(): void {
-		$this->assertSame( array( 'one', 'two  three' ), Input::lines( "  one \r\n\n two  three\n" ) );
 	}
 
 	/* ─── Anything as a string ──────────────────────────────────────── */
@@ -202,42 +195,4 @@ final class MergedTest extends TestCase {
 		$this->assertSame( 'ORD-1', Strings::from( $value ) );
 	}
 
-	/* ─── Page sizes ────────────────────────────────────────────────── */
-
-	/**
-	 * A zero divides by zero; a negative LIMIT is no limit to some databases.
-	 *
-	 * @return array<string, array{0: array<mixed>}>
-	 */
-	public static function unusable_sizes(): array {
-		return array(
-			'none'     => array( array() ),
-			'zero'     => array( array( 0, 25 ) ),
-			'negative' => array( array( -1 ) ),
-			'string'   => array( array( '25' ) ),
-			'keyed'    => array( array( 'a' => 25 ) ),
-		);
-	}
-
-	/**
-	 * @param array<mixed> $sizes Page sizes.
-	 */
-	#[DataProvider( 'unusable_sizes' )]
-	public function test_unusable_page_sizes_are_refused( array $sizes ): void {
-		$this->expectException( \InvalidArgumentException::class );
-
-		Pagination::check_sizes( $sizes );
-	}
-
-	public function test_a_slice_refuses_a_negative_size(): void {
-		$this->expectException( \InvalidArgumentException::class );
-
-		Pagination::slice( array( 1, 2, 3 ), array( 'per' => '-1' ), array( -1, 25 ) );
-	}
-
-	public function test_the_default_sizes_are_usable(): void {
-		Pagination::check_sizes( Pagination::SIZES );
-
-		$this->assertSame( 25, Pagination::slice( range( 1, 30 ), array() )->per_page );
-	}
 }

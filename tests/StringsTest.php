@@ -12,7 +12,6 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Text\Tests;
 
-use SugarCommerce\Text\Input;
 use SugarCommerce\Text\Strings;
 use SugarCommerce\Text\Text;
 use PHPUnit\Framework\TestCase;
@@ -212,11 +211,10 @@ final class StringsTest extends TestCase {
 	}
 
 	/**
-	 * to_words and to_lines split sensibly.
+	 * words() splits on any run of whitespace.
 	 */
 	public function test_splitting(): void {
 		$this->assertSame( [ 'one', 'two' ], Strings::words( '  one   two  ' ) );
-		$this->assertSame( [ 'a', 'b' ], Input::lines( "a\n\nb\n" ) );
 	}
 
 	/**
@@ -229,7 +227,6 @@ final class StringsTest extends TestCase {
 	 */
 	public function test_splitting_returns_a_list(): void {
 		$this->assertSame( '["one","two"]', wp_json_encode_shim( Strings::words( '  one   two  ' ) ) );
-		$this->assertSame( '["a","b"]', wp_json_encode_shim( Input::lines( "a\n\nb\n" ) ) );
 		$this->assertSame( 'one', Strings::words( '  one   two  ' )[0] );
 	}
 
@@ -254,7 +251,6 @@ final class StringsTest extends TestCase {
 		$this->assertSame( '1x0', Strings::replace_first( '0', 'x', '100' ) );
 		$this->assertSame( 'x', Strings::replace_first( '0', 'x', '0' ) );
 		$this->assertSame( '10x', Strings::replace_last( '0', 'x', '100' ) );
-		$this->assertSame( [ 'a', '0', 'b' ], Input::lines( "a\n0\nb" ) );
 		$this->assertSame( [ 'a', '0', 'b' ], Strings::words( 'a 0 b' ) );
 		$this->assertSame( '0Z', Text::acronym( '0 Zero' ) );
 	}

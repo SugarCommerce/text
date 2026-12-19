@@ -3,10 +3,10 @@
     <description>
         PHP compatibility only.
 
-        Almost nothing here calls WordPress: it formats and shapes strings, and
-        the few translated words and site number formats go through core when
-        it is there. The WordPress sniffs would have nothing to say beyond
-        asking it to become more of a WordPress package. Formatting is checked
+        Almost nothing here calls WordPress: it formats strings, and the few
+        translated words and site number formats go through core when it is
+        there. The WordPress sniffs would have nothing to say beyond asking it
+        to become more of a WordPress package. Formatting is checked
         separately, against phpcs-format.xml.dist.
     </description>
 
